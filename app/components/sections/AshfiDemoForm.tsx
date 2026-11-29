@@ -41,36 +41,36 @@ const content = {
     privacyLink: "Privacy policy",
   },
   tr: {
-    headlinePrefix: "Hazirladigimiz analiz:",
+    headlinePrefix: "Hazırladığımız analiz:",
     headlineFallback: "Gemi analizi talep edin",
     name: "Ad soyad",
-    namePlaceholder: "Adiniz",
-    email: "Is e-postasi",
+    namePlaceholder: "Adınız",
+    email: "İş e-postası",
     emailPlaceholder: "siz@sirket.com",
-    company: "Sirket / filo operatoru",
-    companyPlaceholder: "Sirket adi",
-    phone: "Telefon (istege bagli)",
+    company: "Şirket / filo operatörü",
+    companyPlaceholder: "Şirket adı",
+    phone: "Telefon (isteğe bağlı)",
     phonePlaceholder: "+90 …",
-    fleetSize: "Filo buyuklugu (istege bagli)",
-    fleetSizePlaceholder: "Filo buyuklugunu secin",
+    fleetSize: "Filo büyüklüğü (isteğe bağlı)",
+    fleetSizePlaceholder: "Filo büyüklüğünü seçin",
     fleetOptions: [
-      { value: "", label: "Filo buyuklugunu secin" },
+      { value: "", label: "Filo büyüklüğünü seçin" },
       { value: "1-5 vessels", label: "1-5 gemi" },
       { value: "6-20 vessels", label: "6-20 gemi" },
       { value: "21-50 vessels", label: "21-50 gemi" },
       { value: "50+ vessels", label: "50+ gemi" },
     ],
     consent:
-      "ASHERIV'in bu bilgileri saklamasina ve bu analiz hakkinda benimle iletisime gecmesine izin veriyorum.",
-    consentRequired: "Gondermeden once onay kutusunu isaretleyin.",
-    submit: "Gonder",
-    sending: "Gonderiliyor...",
+      "ASHERIV'in bu bilgileri saklamasına ve bu analiz hakkında benimle iletişime geçmesine izin veriyorum.",
+    consentRequired: "Göndermeden önce onay kutusunu işaretleyin.",
+    submit: "Gönder",
+    sending: "Gönderiliyor...",
     success:
-      "Tesekkurler. Talebiniz kaydedildi; bu analiz hakkinda sizinle iletisime gececegiz.",
-    error: "Bir sorun olustu. Lutfen tekrar deneyin veya info@asheriv.com adresine yazin",
+      "Teşekkürler. Talebiniz kaydedildi; bu analiz hakkında sizinle iletişime geçeceğiz.",
+    error: "Bir sorun oluştu. Lütfen tekrar deneyin veya info@asheriv.com adresine yazın",
     required: "Bu alan zorunludur",
-    invalidEmail: "Lutfen gecerli bir is e-postasi girin",
-    privacyLink: "Gizlilik politikasi",
+    invalidEmail: "Lütfen geçerli bir iş e-postası girin",
+    privacyLink: "Gizlilik politikası",
   },
 } as const;
 
@@ -113,35 +113,53 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const headlineVessel = useMemo(
-    () => resolved.vessel_name || (v ? `IMO ${v}` : ""),
-    [resolved.vessel_name, v]
+    () => resolved.vessel_name || (resolved.imo || v ? `IMO ${resolved.imo || v}` : ""),
+    [resolved.vessel_name, resolved.imo, v]
   );
 
   useEffect(() => {
     if (!k) return;
     let cancelled = false;
-    // Optimistic decode of signed payload body (before API) so the headline
-    // shows vessel name even if resolve is slow or fails.
+
+    const mergeResolved = (partial: Resolved) => {
+      if (cancelled) return;
+      setResolved((prev) => ({
+        vessel_name: partial.vessel_name || prev.vessel_name || null,
+        company: partial.company || prev.company || null,
+        imo: partial.imo || prev.imo || null,
+        company_code: partial.company_code || prev.company_code || null,
+      }));
+      const company = partial.company;
+      if (company) {
+        setFormData((prev) => ({
+          ...prev,
+          company: prev.company || String(company),
+        }));
+      }
+    };
+
+    // Same token → same headline/company on EN and TR: decode payload first,
+    // then merge API resolve without wiping non-empty fields with empties.
     try {
       const bodyB64 = k.split(".")[0];
       if (bodyB64) {
         const pad = "=".repeat((4 - (bodyB64.length % 4)) % 4);
-        const json = JSON.parse(atob(bodyB64.replace(/-/g, "+").replace(/_/g, "/") + pad));
-        if (!cancelled && json && typeof json === "object") {
-          setResolved({
+        const json = JSON.parse(
+          atob(bodyB64.replace(/-/g, "+").replace(/_/g, "/") + pad)
+        );
+        if (json && typeof json === "object") {
+          mergeResolved({
             vessel_name: json.n || null,
             company: json.co || null,
             imo: json.v || v || null,
             company_code: json.c || c || null,
           });
-          if (json.co) {
-            setFormData((prev) => ({ ...prev, company: prev.company || String(json.co) }));
-          }
         }
       }
     } catch {
       /* ignore local decode errors */
     }
+
     async function boot() {
       try {
         const resolveRes = await fetch(
@@ -149,13 +167,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
         );
         if (resolveRes.ok) {
           const body = (await resolveRes.json()) as Resolved;
-          if (!cancelled) {
-            setResolved(body);
-            setFormData((prev) => ({
-              ...prev,
-              company: prev.company || body.company || "",
-            }));
-          }
+          mergeResolved(body);
         }
       } catch {
         /* ignore resolve errors — form still usable */

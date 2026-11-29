@@ -16,11 +16,11 @@ export default function UnsubscribeClient({ locale }: { locale: string }) {
   const copy =
     locale === "tr"
       ? {
-          title: "Liste disi kalma",
-          working: "Isleminiz yapiliyor…",
-          done: "Adresiniz listeden cikarildi. Bundan sonra soguk cikis mailleri gonderilmeyecek.",
-          error: "Baglanti gecersiz veya suresi dolmus. info@asheriv.com adresine yazin.",
-          missing: "Eksik baglanti. Lutfen e-postadaki baglantiyi kullanin.",
+          title: "Liste dışı kalma",
+          working: "İşleminiz yapılıyor…",
+          done: "Adresiniz listeden çıkarıldı. Bundan sonra soğuk çıkış mailleri gönderilmeyecek.",
+          error: "Bağlantı geçersiz veya süresi dolmuş. info@asheriv.com adresine yazın.",
+          missing: "Eksik bağlantı. Lütfen e-postadaki bağlantıyı kullanın.",
         }
       : {
           title: "Unsubscribe",

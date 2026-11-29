@@ -9,13 +9,13 @@ const content = {
     lastUpdated: "Last updated: November 2026",
     servicesCoveredTitle: "Services Covered",
     servicesCoveredBody:
-      "This Privacy Policy applies to all services provided by A'SHERIV Intelligent Marine Technologies Ltd., including AshMOP (Maritime Operations Platform), AshFI (Fleet Intelligence), and AshSIM (Ship Information Modelling).",
+      "This Privacy Policy covers the asheriv.com marketing website, contact forms, cold B2B outreach related to EU MRV vessel analysis, site analytics, and high-level processing principles for Asheriv platform services (AshMOP, AshFI, AshSIM).",
     note:
-      "This policy covers the asheriv.com marketing website, contact forms, cold B2B outreach related to EU MRV vessel analysis, and general site analytics, as well as high-level processing principles for the Asheriv platform services.",
+      "Where more than one legal entity is involved, the controller for each activity is named below. Cold outreach is always under the Turkish company.",
     sections: [
       {
-        heading: "1. Who we are",
-        body: "A'SHERIV Intelligent Marine Technologies Ltd. (\"A'SHERIV\", \"we\", \"us\") is the data controller for personal data collected through this website. Contact: info@asheriv.com.",
+        heading: "1. Who we are (controllers)",
+        body: "Cold B2B outreach (emails from info@asheriv.com, İYS-registered commercial electronic messages, related CRM records, demo-request and unsubscribe flows): ASHERIV Deniz Sistemleri Teknolojileri A.Ş., Türkiye, is the data controller. Contact: info@asheriv.com.\n\nMarketing website forms and general asheriv.com site analytics, and platform product accounts for AshMOP, AshFI, and AshSIM where those services are provided by the UK entity: A'SHERIV Intelligent Marine Technologies Ltd. is the data controller for that processing. Contact: info@asheriv.com.\n\nIf you are unsure which entity holds your data, email info@asheriv.com and we will confirm.",
       },
       {
         heading: "2. What personal data we hold",
@@ -30,8 +30,8 @@ const content = {
         body: "We use this information to offer a vessel-specific analysis demo, respond to inquiries, improve the website, and understand aggregate interest in our products. Cold outreach is limited to business contacts relevant to documented vessel operators.",
       },
       {
-        heading: "5. Legal basis (GDPR)",
-        body: "B2B outreach and related CRM records are processed under legitimate interests (GDPR Art. 6(1)(f)) in offering maritime analytics to vessel operators whose ships appear in public EU MRV data. When you tick the demo-request consent box, that submission is also processed on the basis of your consent for storing those details and contacting you about the analysis.",
+        heading: "5. Legal basis (GDPR / KVKK)",
+        body: "B2B outreach and related CRM records processed by ASHERIV Deniz Sistemleri Teknolojileri A.Ş. are based on legitimate interests (GDPR Art. 6(1)(f) / KVKK) in offering maritime analytics to vessel operators whose ships appear in public EU MRV data. When you tick the demo-request consent box, that submission is also processed on the basis of your consent for storing those details and contacting you about the analysis.",
       },
       {
         heading: "6. Retention",
@@ -39,7 +39,7 @@ const content = {
       },
       {
         heading: "7. Your rights",
-        body: "You may request access, correction, deletion, or object to processing (including opting out of outreach). Use the unsubscribe link in our emails for one-click removal, or contact info@asheriv.com. UK residents may also complain to the ICO at ico.org.uk.",
+        body: "You may request access, correction, deletion, or object to processing (including opting out of outreach). Use the unsubscribe link in our emails for one-click removal, or contact info@asheriv.com. UK residents may also complain to the ICO at ico.org.uk. Data subjects in Türkiye may also apply under KVKK.",
       },
       {
         heading: "8. Cookies and analytics",
@@ -60,58 +60,58 @@ const content = {
     ],
   },
   tr: {
-    title: "Gizlilik Politikasi",
-    subtitle: "Web sitesi gizlilik politikasi",
-    lastUpdated: "Son guncelleme: Kasim 2026",
+    title: "Gizlilik Politikası",
+    subtitle: "Web sitesi gizlilik politikası",
+    lastUpdated: "Son güncelleme: Kasım 2026",
     servicesCoveredTitle: "Kapsanan Hizmetler",
     servicesCoveredBody:
-      "Bu Gizlilik Politikasi, A'SHERIV Intelligent Marine Technologies Ltd. tarafindan sunulan tum hizmetler icin gecerlidir: AshMOP (Maritime Operations Platform), AshFI (Fleet Intelligence) ve AshSIM (Ship Information Modelling).",
+      "Bu Gizlilik Politikası asheriv.com pazarlama web sitesini, iletişim formlarını, AB MRV gemi analizine ilişkin B2B soğuk çıkış iletişimini, site analitiğini ve Asheriv platform hizmetlerine (AshMOP, AshFI, AshSIM) ilişkin yüksek seviyeli veri işleme ilkelerini kapsar.",
     note:
-      "Bu politika asheriv.com pazarlama web sitesini, iletisim formlarini, AB MRV gemi analizine iliskin B2B soguk cikis iletisimini ve genel site analitigini kapsar; ayrica Asheriv platform hizmetlerine iliskin yuksek seviyeli veri isleme ilkelerini aciklar.",
+      "Birden fazla tüzel kişi söz konusu olduğunda, her faaliyet için veri sorumlusu aşağıda ayrıca belirtilir. Soğuk çıkışın sorumlusu her zaman Türkiye'deki A.Ş.'dir.",
     sections: [
       {
-        heading: "1. Biz kimiz",
-        body: "A'SHERIV Intelligent Marine Technologies Ltd. (\"A'SHERIV\", \"biz\"), bu web sitesi uzerinden toplanan kisisel veriler icin veri sorumlusudur. Iletisim: info@asheriv.com.",
+        heading: "1. Biz kimiz (veri sorumluları)",
+        body: "Soğuk B2B çıkış (info@asheriv.com adresinden gönderilen e-postalar, İYS'ye kayıtlı ticari elektronik iletiler, ilgili CRM kayıtları, demo talebi ve liste dışı kalma akışları): Veri sorumlusu ASHERIV Deniz Sistemleri Teknolojileri A.Ş., Türkiye'dir. İletişim: info@asheriv.com.\n\nPazarlama web sitesi formları ve asheriv.com genel site analitiği ile AshMOP, AshFI ve AshSIM platform hesapları (bu hizmetler Birleşik Krallık tüzel kişisi tarafından sunulduğunda): Veri sorumlusu A'SHERIV Intelligent Marine Technologies Ltd.'dir. İletişim: info@asheriv.com.\n\nVerinizin hangi tüzel kişide tutulduğundan emin değilseniz info@asheriv.com adresine yazın; netleştiririz.",
       },
       {
-        heading: "2. Hangi kisisel verileri tutuyoruz",
-        body: "Web formlari ve cikis iletisimi icin: ad, is e-postasi, rol/unvan, sirket adi, istege bagli telefon ve filo buyuklugu tutulabilir. Demo formu gonderildiginde onay zaman damgasi ve IP adresi riza kaniti olarak saklanir. Kisisel verileri satmiyoruz.",
+        heading: "2. Hangi kişisel verileri tutuyoruz",
+        body: "Web formları ve çıkış iletişimi için: ad, iş e-postası, rol/unvan, şirket adı, isteğe bağlı telefon ve filo büyüklüğü tutulabilir. Demo formu gönderildiğinde onay zaman damgası ve IP adresi rıza kanıtı olarak saklanır. Kişisel verileri satmıyoruz.",
       },
       {
-        heading: "3. Sirket ve gemi baglami nereden geliyor",
-        body: "Cikis iletisiminde kullanilan gemi performans baglami (DoC sirket adi, gemi adi/IMO, yogunluk gostergeleri) kamuya acik AB MRV yayinindan (THETIS-MRV) turetilir; ozel sefer telemetrisi degildir. Kisisel iletisim bilgileri THETIS-MRV'den alinmaz.",
+        heading: "3. Şirket ve gemi bağlamı nereden geliyor",
+        body: "Çıkış iletişiminde kullanılan gemi performans bağlamı (DoC şirket adı, gemi adı/IMO, yoğunluk göstergeleri) kamuya açık AB MRV yayınından (THETIS-MRV) türetilir; özel sefer telemetrisi değildir. Kişisel iletişim bilgileri THETIS-MRV'den alınmaz.",
       },
       {
-        heading: "4. Verileri nasil kullaniriz",
-        body: "Gemiye ozel analiz demosu sunmak, sorulara yanit vermek, siteyi iyilestirmek ve urunlerimize yonelik toplu ilgiyi anlamak icin kullaniriz. Soguk cikis, kamuya acik MRV'de yer alan isletmecilerle sinirlidir.",
+        heading: "4. Verileri nasıl kullanırız",
+        body: "Gemiye özel analiz demosu sunmak, sorulara yanıt vermek, siteyi iyileştirmek ve ürünlerimize yönelik toplu ilgiyi anlamak için kullanırız. Soğuk çıkış, kamuya açık MRV'de yer alan işletmecilerle sınırlıdır.",
       },
       {
         heading: "5. Hukuki dayanak (KVKK/GDPR)",
-        body: "B2B cikis ve CRM kayitlari, kamuya acik AB MRV verisinde yer alan gemilerin isletmecilerine denizcilik analitigi sunma konusundaki mesru menfaat (GDPR md. 6(1)(f)) kapsaminda islenir. Demo formu onay kutusu isaretlendiginde, bu gonderim ayni zamanda rizaniza dayanarak islenir.",
+        body: "ASHERIV Deniz Sistemleri Teknolojileri A.Ş. tarafından işlenen B2B çıkış ve CRM kayıtları, kamuya açık AB MRV verisinde yer alan gemilerin işletmecilerine denizcilik analitiği sunma konusundaki meşru menfaat (GDPR md. 6(1)(f) / KVKK) kapsamında işlenir. Demo formu onay kutusu işaretlendiğinde, bu gönderim aynı zamanda rızanıza dayanarak işlenir.",
       },
       {
-        heading: "6. Saklama suresi",
-        body: "Iletisim ve cikis kayitlari, yasalar daha uzun sure gerektirmedikce, son iletisimden itibaren tipik olarak uc yil veya silme/liste disi kalma talebine kadar saklanir.",
+        heading: "6. Saklama süresi",
+        body: "İletişim ve çıkış kayıtları, yasalar daha uzun süre gerektirmedikçe, son iletişimden itibaren tipik olarak üç yıl veya silme/liste dışı kalma talebine kadar saklanır.",
       },
       {
-        heading: "7. Haklariniz",
-        body: "Erisim, duzeltme, silme talep edebilir veya islemeye (cikis dahil) itiraz edebilirsiniz. Tek tikla cikmak icin e-postadaki baglantiyi kullanin veya info@asheriv.com adresine yazin. Birlesik Krallik sakinleri ico.org.uk uzerinden ICO'ya basvurabilir.",
+        heading: "7. Haklarınız",
+        body: "Erişim, düzeltme, silme talep edebilir veya işlemeye (çıkış dahil) itiraz edebilirsiniz. Tek tıkla çıkmak için e-postadaki bağlantıyı kullanın veya info@asheriv.com adresine yazın. Türkiye'deki ilgili kişiler KVKK kapsamında da başvurabilir. Birleşik Krallık sakinleri ico.org.uk üzerinden ICO'ya başvurabilir.",
       },
       {
-        heading: "8. Cerezler ve analitik",
-        body: "Bu web sitesi temel islevsellik icin gerekli cerezleri kullanir. asheriv.com uzerinde su anda ucuncu taraf reklam veya analitik cerezleri calistirmiyoruz. Ayrintilar icin Cerez Politikamiza bakin.",
+        heading: "8. Çerezler ve analitik",
+        body: "Bu web sitesi temel işlevsellik için gerekli çerezleri kullanır. asheriv.com üzerinde şu anda üçüncü taraf reklam veya analitik çerezleri çalıştırmıyoruz. Ayrıntılar için Çerez Politikamıza bakın.",
         linkHref: "/cookies",
-        linkLabel: "Cerez Politikasi",
+        linkLabel: "Çerez Politikası",
       },
       {
-        heading: "9. Urun verileri",
-        body: "AshMOP, ASHFI veya AshSIM kullanicisiysaniz, gemi analiz verileri, hesap bilgileri, BIM ve operasyonel kayitlar ile filo verileri icin hizmete ozel gizlilik kosullari gecerli olabilir. Ayrintilar icin info@asheriv.com adresine yazin veya urun sozlesmenize bakin.",
+        heading: "9. Ürün verileri",
+        body: "AshMOP, ASHFI veya AshSIM kullanıcısıysanız, gemi analiz verileri, hesap bilgileri, BIM ve operasyonel kayıtlar ile filo verileri için hizmete özel gizlilik koşulları geçerli olabilir. Ayrıntılar için info@asheriv.com adresine yazın veya ürün sözleşmenize bakın.",
         linkHref: "/ashfi",
-        linkLabel: "AshFI urun sayfasi",
+        linkLabel: "AshFI ürün sayfası",
       },
       {
-        heading: "10. Degisiklikler",
-        body: "Bu web sitesi Gizlilik Politikasini zaman zaman guncelleyebiliriz. Onemli degisiklikler guncellenmis tarihle bu sayfada yayinlanacaktir.",
+        heading: "10. Değişiklikler",
+        body: "Bu web sitesi Gizlilik Politikasını zaman zaman güncelleyebiliriz. Önemli değişiklikler güncellenmiş tarihle bu sayfada yayınlanacaktır.",
       },
     ],
   },
@@ -147,7 +147,11 @@ export default async function PrivacyPage({
               {c.sections.map((section) => (
                 <section key={section.heading} className="space-y-3">
                   <h2 className="text-xl font-bold text-white">{section.heading}</h2>
-                  <p className="text-[#CBD5E1] leading-relaxed">{section.body}</p>
+                  {section.body.split("\n\n").map((para) => (
+                    <p key={para.slice(0, 48)} className="text-[#CBD5E1] leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
                   {"linkHref" in section && section.linkHref && (
                     <p>
                       <Link
