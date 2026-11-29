@@ -66,9 +66,43 @@ export default function middleware(req: NextRequest) {
   if (pathname === "/sim" || pathname.startsWith("/sim/")) {
     return redirectAshsim(req, pathname);
   }
+
+  // FAZ 8 apex aliases (no locale prefix)
+  if (pathname === "/demo-request") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/en/demo-request";
+    return NextResponse.redirect(url);
+  }
+  if (pathname === "/demo-talebi") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/tr/demo-request";
+    return NextResponse.redirect(url);
+  }
+  if (pathname === "/privacy") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/en/privacy";
+    return NextResponse.redirect(url);
+  }
+  if (pathname === "/unsubscribe") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/en/unsubscribe";
+    return NextResponse.redirect(url);
+  }
+
   return intlMiddleware(req);
 }
 
 export const config = {
-  matcher: ["/", "/(tr|en)/:path*", "/ashsim", "/ashsim/:path*", "/sim", "/sim/:path*"],
+  matcher: [
+    "/",
+    "/(tr|en)/:path*",
+    "/ashsim",
+    "/ashsim/:path*",
+    "/sim",
+    "/sim/:path*",
+    "/demo-request",
+    "/demo-talebi",
+    "/privacy",
+    "/unsubscribe",
+  ],
 };

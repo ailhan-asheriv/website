@@ -1,18 +1,24 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_ASHFI_API_URL?.replace(/\/$/, "") || "http://localhost:8007";
+  process.env.NEXT_PUBLIC_ASHFI_API_URL?.replace(/\/$/, "") ||
+  "https://www.asheriv.com/fleetintelligence/api";
 
 const content = {
   en: {
+    headlinePrefix: "The analysis we prepared for",
+    headlineFallback: "Request a vessel analysis",
     name: "Full name",
     namePlaceholder: "Your name",
     email: "Work email",
     emailPlaceholder: "you@company.com",
     company: "Company / fleet operator",
     companyPlaceholder: "Company name",
+    phone: "Phone (optional)",
+    phonePlaceholder: "+1 …",
     fleetSize: "Fleet size (optional)",
     fleetSizePlaceholder: "Select fleet size",
     fleetOptions: [
@@ -22,27 +28,29 @@ const content = {
       { value: "21-50 vessels", label: "21-50 vessels" },
       { value: "50+ vessels", label: "50+ vessels" },
     ],
-    imo: "Vessel IMO for sample analysis (optional)",
-    imoPlaceholder: "e.g. 9234567",
-    imoHelper:
-      "Provide an IMO number to receive a sample analysis for that vessel, or leave blank for a generic example",
-    message: "Message (optional)",
-    messagePlaceholder: "Tell us about your fleet or what you're looking to solve",
-    submit: "Request Demo",
+    consent:
+      "I agree that ASHERIV may store these details and contact me about this analysis.",
+    consentRequired: "Please confirm you agree before submitting.",
+    submit: "Submit",
     sending: "Sending...",
     success:
-      "Thank you. A sample analysis is on its way to your inbox, and our team will follow up shortly.",
+      "Thank you. We have recorded your request and will follow up about this analysis.",
     error: "Something went wrong. Please try again or email us at info@asheriv.com",
     required: "This field is required",
     invalidEmail: "Please enter a valid work email",
+    privacyLink: "Privacy policy",
   },
   tr: {
+    headlinePrefix: "Hazirladigimiz analiz:",
+    headlineFallback: "Gemi analizi talep edin",
     name: "Ad soyad",
     namePlaceholder: "Adiniz",
     email: "Is e-postasi",
     emailPlaceholder: "siz@sirket.com",
     company: "Sirket / filo operatoru",
     companyPlaceholder: "Sirket adi",
+    phone: "Telefon (istege bagli)",
+    phonePlaceholder: "+90 …",
     fleetSize: "Filo buyuklugu (istege bagli)",
     fleetSizePlaceholder: "Filo buyuklugunu secin",
     fleetOptions: [
@@ -52,19 +60,17 @@ const content = {
       { value: "21-50 vessels", label: "21-50 gemi" },
       { value: "50+ vessels", label: "50+ gemi" },
     ],
-    imo: "Ornek analiz icin gemi IMO (istege bagli)",
-    imoPlaceholder: "ornegin 9234567",
-    imoHelper:
-      "Bu gemi icin ornek analiz almak uzere bir IMO numarasi girin veya genel bir ornek icin bos birakin",
-    message: "Mesaj (istege bagli)",
-    messagePlaceholder: "Filonuz veya cozmek istediginiz konu hakkinda bilgi verin",
-    submit: "Demo Talep Et",
+    consent:
+      "ASHERIV'in bu bilgileri saklamasina ve bu analiz hakkinda benimle iletisime gecmesine izin veriyorum.",
+    consentRequired: "Gondermeden once onay kutusunu isaretleyin.",
+    submit: "Gonder",
     sending: "Gonderiliyor...",
     success:
-      "Tesekkurler. Ornek analiz gelen kutunuza yolda, ekibimiz kisa sure icinde sizinle iletisime gececek.",
+      "Tesekkurler. Talebiniz kaydedildi; bu analiz hakkinda sizinle iletisime gececegiz.",
     error: "Bir sorun olustu. Lutfen tekrar deneyin veya info@asheriv.com adresine yazin",
     required: "Bu alan zorunludur",
     invalidEmail: "Lutfen gecerli bir is e-postasi girin",
+    privacyLink: "Gizlilik politikasi",
   },
 } as const;
 
@@ -78,20 +84,75 @@ function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+type Resolved = {
+  vessel_name?: string | null;
+  company?: string | null;
+  imo?: string | null;
+  company_code?: string | null;
+};
+
 export default function AshfiDemoForm({ locale }: { locale: string }) {
   const t = content[locale as keyof typeof content] ?? content.en;
+  const search = useSearchParams();
+  const c = search.get("c") || "";
+  const v = search.get("v") || "";
+  const k = search.get("k") || "";
+
+  const [resolved, setResolved] = useState<Resolved>({});
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
+    phone: "",
     fleet_size: "",
-    imo: "",
-    message: "",
   });
+  const [consent, setConsent] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  const headlineVessel = useMemo(
+    () => resolved.vessel_name || (v ? `IMO ${v}` : ""),
+    [resolved.vessel_name, v]
+  );
+
+  useEffect(() => {
+    if (!k) return;
+    let cancelled = false;
+    async function boot() {
+      try {
+        const resolveRes = await fetch(
+          `${API_BASE}/outreach/landing-resolve?k=${encodeURIComponent(k)}`
+        );
+        if (resolveRes.ok) {
+          const body = (await resolveRes.json()) as Resolved;
+          if (!cancelled) {
+            setResolved(body);
+            setFormData((prev) => ({
+              ...prev,
+              company: prev.company || body.company || "",
+            }));
+          }
+        }
+      } catch {
+        /* ignore resolve errors — form still usable */
+      }
+      try {
+        await fetch(`${API_BASE}/outreach/landing-open`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ c: c || null, v: v || null, k }),
+        });
+      } catch {
+        /* open tracking best-effort */
+      }
+    }
+    boot();
+    return () => {
+      cancelled = true;
+    };
+  }, [c, v, k]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -108,32 +169,20 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
 
   const validate = () => {
     const errors: Record<string, string> = {};
-
-    if (!formData.name.trim()) {
-      errors.name = t.required;
-    }
-    if (!formData.email.trim()) {
-      errors.email = t.required;
-    } else if (!isValidEmail(formData.email.trim())) {
-      errors.email = t.invalidEmail;
-    }
-    if (!formData.company.trim()) {
-      errors.company = t.required;
-    }
-
+    if (!formData.name.trim()) errors.name = t.required;
+    if (!formData.email.trim()) errors.email = t.required;
+    else if (!isValidEmail(formData.email.trim())) errors.email = t.invalidEmail;
+    if (!formData.company.trim()) errors.company = t.required;
+    if (!consent) errors.consent = t.consentRequired;
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate()) {
-      return;
-    }
-
+    if (!validate()) return;
     setIsSubmitting(true);
     setSubmitError("");
-
     try {
       const response = await fetch(`${API_BASE}/demo-request`, {
         method: "POST",
@@ -142,17 +191,20 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
           name: formData.name.trim(),
           email: formData.email.trim(),
           company: formData.company.trim(),
+          phone: formData.phone.trim() || null,
           fleet_size: formData.fleet_size || null,
-          imo: formData.imo.trim() || null,
-          message: formData.message.trim() || null,
+          imo: v || resolved.imo || null,
           locale: locale === "tr" ? "tr" : "en",
+          consent: true,
+          c: c || resolved.company_code || null,
+          v: v || resolved.imo || null,
+          k: k || null,
         }),
       });
-
       if (!response.ok) {
-        throw new Error("Request failed");
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.detail || "Request failed");
       }
-
       setIsSuccess(true);
     } catch {
       setSubmitError(t.error);
@@ -170,120 +222,149 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 max-w-xl mx-auto" noValidate>
+    <div className="space-y-8 max-w-xl mx-auto">
       <div>
-        <label htmlFor="ashfi-name" className={labelClass}>
-          {t.name}
-        </label>
-        <input
-          type="text"
-          id="ashfi-name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          className={inputClass}
-          placeholder={t.namePlaceholder}
-        />
-        {fieldErrors.name && <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.name}</p>}
+        <h1 className="font-sans text-3xl sm:text-4xl font-bold text-white leading-tight">
+          {headlineVessel ? (
+            <>
+              {t.headlinePrefix} <span className="text-[#00D4FF]">{headlineVessel}</span>
+            </>
+          ) : (
+            t.headlineFallback
+          )}
+        </h1>
+        {resolved.company ? (
+          <p className="mt-3 text-sm text-[#9CA3AF]">{resolved.company}</p>
+        ) : null}
       </div>
 
-      <div>
-        <label htmlFor="ashfi-email" className={labelClass}>
-          {t.email}
-        </label>
-        <input
-          type="email"
-          id="ashfi-email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          className={inputClass}
-          placeholder={t.emailPlaceholder}
-        />
-        {fieldErrors.email && <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.email}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="ashfi-company" className={labelClass}>
-          {t.company}
-        </label>
-        <input
-          type="text"
-          id="ashfi-company"
-          name="company"
-          value={formData.company}
-          onChange={handleChange}
-          className={inputClass}
-          placeholder={t.companyPlaceholder}
-        />
-        {fieldErrors.company && (
-          <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.company}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="ashfi-fleet-size" className={labelClass}>
-          {t.fleetSize}
-        </label>
-        <select
-          id="ashfi-fleet-size"
-          name="fleet_size"
-          value={formData.fleet_size}
-          onChange={handleChange}
-          className={inputClass}
-        >
-          {t.fleetOptions.map((option) => (
-            <option key={option.value || "empty"} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="ashfi-imo" className={labelClass}>
-          {t.imo}
-        </label>
-        <input
-          type="text"
-          id="ashfi-imo"
-          name="imo"
-          value={formData.imo}
-          onChange={handleChange}
-          className={`${inputClass} font-mono`}
-          placeholder={t.imoPlaceholder}
-        />
-        <p className="mt-2 text-xs text-[#9CA3AF] leading-relaxed">{t.imoHelper}</p>
-      </div>
-
-      <div>
-        <label htmlFor="ashfi-message" className={labelClass}>
-          {t.message}
-        </label>
-        <textarea
-          id="ashfi-message"
-          name="message"
-          rows={4}
-          value={formData.message}
-          onChange={handleChange}
-          className={`${inputClass} resize-none`}
-          placeholder={t.messagePlaceholder}
-        />
-      </div>
-
-      {submitError && (
-        <div className="rounded-lg border border-[#FF3D3D]/30 bg-[#FF3D3D]/10 px-4 py-3 text-sm text-[#fca5a5]">
-          {submitError}
+      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <div>
+          <label htmlFor="ashfi-name" className={labelClass}>
+            {t.name}
+          </label>
+          <input
+            type="text"
+            id="ashfi-name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            className={inputClass}
+            placeholder={t.namePlaceholder}
+          />
+          {fieldErrors.name && <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.name}</p>}
         </div>
-      )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full sm:w-auto px-6 py-3 rounded-md bg-[#00D4FF] text-[#0A0F1E] text-sm font-semibold transition hover:bg-[#67E5FF] disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? t.sending : t.submit}
-      </button>
-    </form>
+        <div>
+          <label htmlFor="ashfi-company" className={labelClass}>
+            {t.company}
+          </label>
+          <input
+            type="text"
+            id="ashfi-company"
+            name="company"
+            value={formData.company}
+            onChange={handleChange}
+            className={inputClass}
+            placeholder={t.companyPlaceholder}
+          />
+          {fieldErrors.company && (
+            <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.company}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="ashfi-email" className={labelClass}>
+            {t.email}
+          </label>
+          <input
+            type="email"
+            id="ashfi-email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            className={inputClass}
+            placeholder={t.emailPlaceholder}
+          />
+          {fieldErrors.email && <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.email}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="ashfi-phone" className={labelClass}>
+            {t.phone}
+          </label>
+          <input
+            type="tel"
+            id="ashfi-phone"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            className={inputClass}
+            placeholder={t.phonePlaceholder}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="ashfi-fleet-size" className={labelClass}>
+            {t.fleetSize}
+          </label>
+          <select
+            id="ashfi-fleet-size"
+            name="fleet_size"
+            value={formData.fleet_size}
+            onChange={handleChange}
+            className={inputClass}
+          >
+            {t.fleetOptions.map((option) => (
+              <option key={option.value || "empty"} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <label className="flex items-start gap-3 text-sm text-[#CBD5E1] cursor-pointer">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={consent}
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              setFieldErrors((prev) => {
+                const next = { ...prev };
+                delete next.consent;
+                return next;
+              });
+            }}
+          />
+          <span>
+            {t.consent}{" "}
+            <a
+              href={locale === "tr" ? "/tr/privacy" : "/en/privacy"}
+              className="text-[#00D4FF] underline"
+            >
+              {t.privacyLink}
+            </a>
+          </span>
+        </label>
+        {fieldErrors.consent && (
+          <p className="text-xs text-[#FF3D3D]">{fieldErrors.consent}</p>
+        )}
+
+        {submitError && (
+          <div className="rounded-lg border border-[#FF3D3D]/30 bg-[#FF3D3D]/10 px-4 py-3 text-sm text-[#fca5a5]">
+            {submitError}
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto px-6 py-3 rounded-md bg-[#00D4FF] text-[#0A0F1E] text-sm font-semibold transition hover:bg-[#67E5FF] disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isSubmitting ? t.sending : t.submit}
+        </button>
+      </form>
+    </div>
   );
 }
