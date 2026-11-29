@@ -128,27 +128,27 @@ export default async function PrivacyPage({
   return (
     <>
       <Navigation />
-      <main id="main-content" className="pt-32 pb-12 min-h-screen bg-[#0A0F1E]">
+      <main id="main-content" className="pt-32 pb-12 min-h-screen bg-navy">
         <div className="container-width section-padding">
           <div className="max-w-4xl">
-            <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-2">
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-offwhite mb-2">
               {c.title}
             </h1>
-            <p className="text-sm text-[#00D4FF] mb-2">{c.subtitle}</p>
-            <p className="text-sm text-[#CBD5E1] mb-6">{c.lastUpdated}</p>
-            <section className="mb-6 space-y-3 rounded-xl border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="text-xl font-bold text-white">{c.servicesCoveredTitle}</h2>
-              <p className="text-[#CBD5E1] leading-relaxed">{c.servicesCoveredBody}</p>
+            <p className="text-sm text-cyan mb-2">{c.subtitle}</p>
+            <p className="text-sm text-muted-light mb-6">{c.lastUpdated}</p>
+            <section className="mb-6 space-y-3 rounded-card border border-white/10 bg-white/[0.04] p-5">
+              <h2 className="text-xl font-bold text-offwhite">{c.servicesCoveredTitle}</h2>
+              <p className="text-muted-light leading-relaxed">{c.servicesCoveredBody}</p>
             </section>
-            <p className="text-[#CBD5E1] leading-relaxed mb-8 rounded-xl border border-white/10 bg-white/[0.04] p-5">
+            <p className="text-muted-light leading-relaxed mb-8 rounded-card border border-white/10 bg-white/[0.04] p-5">
               {c.note}
             </p>
             <div className="space-y-8">
               {c.sections.map((section) => (
                 <section key={section.heading} className="space-y-3">
-                  <h2 className="text-xl font-bold text-white">{section.heading}</h2>
+                  <h2 className="text-xl font-bold text-offwhite">{section.heading}</h2>
                   {section.body.split("\n\n").map((para) => (
-                    <p key={para.slice(0, 48)} className="text-[#CBD5E1] leading-relaxed">
+                    <p key={para.slice(0, 48)} className="text-muted-light leading-relaxed">
                       {para}
                     </p>
                   ))}
@@ -157,7 +157,7 @@ export default async function PrivacyPage({
                       <Link
                         href={section.linkHref}
                         locale={locale}
-                        className="text-[#00D4FF] hover:underline"
+                        className="link-arrow"
                       >
                         {section.linkLabel}
                       </Link>

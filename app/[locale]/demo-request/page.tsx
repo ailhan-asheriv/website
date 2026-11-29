@@ -13,10 +13,10 @@ export default async function DemoRequestPage({
   return (
     <>
       <Navigation />
-      <main id="main-content" className="min-h-screen bg-[#0A0F1E]">
+      <main id="main-content" className="min-h-screen bg-navy">
         <Section variant="dark" id="demo-request">
           <div className="pt-24 pb-16">
-            <Suspense fallback={<p className="text-[#9CA3AF] text-center">Loading…</p>}>
+            <Suspense fallback={<p className="text-muted text-center">Loading…</p>}>
               <AshfiDemoForm locale={locale === "tr" ? "tr" : "en"} />
             </Suspense>
           </div>

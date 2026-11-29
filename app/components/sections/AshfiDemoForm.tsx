@@ -74,11 +74,12 @@ const content = {
   },
 } as const;
 
+/** Same field chrome as ContactForm — token colours from tailwind.config */
 const inputClass =
-  "w-full px-4 py-3 bg-white/[0.04] border border-white/10 text-white placeholder-[#6B7280] rounded-lg focus:border-[#00D4FF] focus:outline-none focus:ring-1 focus:ring-[#00D4FF]/30 transition-all text-sm";
+  "w-full px-4 py-3 bg-white/[0.04] border border-white/10 text-white placeholder-[#6B7280] rounded-lg focus:border-cyan focus:outline-none focus:ring-1 focus:ring-cyan/30 transition-all text-sm";
 
 const labelClass =
-  "block text-xs font-medium text-[#9CA3AF] mb-2 uppercase tracking-wide";
+  "block text-xs font-medium text-muted mb-2 uppercase tracking-wide";
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -249,7 +250,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
 
   if (isSuccess) {
     return (
-      <div className="rounded-xl border border-[#00D4FF]/30 bg-[#00D4FF]/10 p-6 text-center">
+      <div className="rounded-card border border-cyan/30 bg-cyan/10 p-6 text-center">
         <p className="text-white font-medium">{t.success}</p>
       </div>
     );
@@ -258,17 +259,17 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
   return (
     <div className="space-y-8 max-w-xl mx-auto">
       <div>
-        <h1 className="font-sans text-3xl sm:text-4xl font-bold text-white leading-tight">
+        <h1 className="font-sans text-3xl sm:text-4xl font-bold text-offwhite leading-tight">
           {headlineVessel ? (
             <>
-              {t.headlinePrefix} <span className="text-[#00D4FF]">{headlineVessel}</span>
+              {t.headlinePrefix} <span className="text-cyan">{headlineVessel}</span>
             </>
           ) : (
             t.headlineFallback
           )}
         </h1>
         {resolved.company ? (
-          <p className="mt-3 text-sm text-[#9CA3AF]">{resolved.company}</p>
+          <p className="mt-3 text-sm text-muted">{resolved.company}</p>
         ) : null}
       </div>
 
@@ -286,7 +287,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
             className={inputClass}
             placeholder={t.namePlaceholder}
           />
-          {fieldErrors.name && <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.name}</p>}
+          {fieldErrors.name && <p className="mt-1 text-xs text-signal">{fieldErrors.name}</p>}
         </div>
 
         <div>
@@ -303,7 +304,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
             placeholder={t.companyPlaceholder}
           />
           {fieldErrors.company && (
-            <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.company}</p>
+            <p className="mt-1 text-xs text-signal">{fieldErrors.company}</p>
           )}
         </div>
 
@@ -320,7 +321,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
             className={inputClass}
             placeholder={t.emailPlaceholder}
           />
-          {fieldErrors.email && <p className="mt-1 text-xs text-[#FF3D3D]">{fieldErrors.email}</p>}
+          {fieldErrors.email && <p className="mt-1 text-xs text-signal">{fieldErrors.email}</p>}
         </div>
 
         <div>
@@ -357,10 +358,10 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
           </select>
         </div>
 
-        <label className="flex items-start gap-3 text-sm text-[#CBD5E1] cursor-pointer">
+        <label className="flex items-start gap-3 text-sm text-muted-light cursor-pointer">
           <input
             type="checkbox"
-            className="mt-1"
+            className="mt-1 accent-cyan"
             checked={consent}
             onChange={(e) => {
               setConsent(e.target.checked);
@@ -375,18 +376,18 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
             {t.consent}{" "}
             <a
               href={locale === "tr" ? "/tr/privacy" : "/en/privacy"}
-              className="text-[#00D4FF] underline"
+              className="link-arrow underline"
             >
               {t.privacyLink}
             </a>
           </span>
         </label>
         {fieldErrors.consent && (
-          <p className="text-xs text-[#FF3D3D]">{fieldErrors.consent}</p>
+          <p className="text-xs text-signal">{fieldErrors.consent}</p>
         )}
 
         {submitError && (
-          <div className="rounded-lg border border-[#FF3D3D]/30 bg-[#FF3D3D]/10 px-4 py-3 text-sm text-[#fca5a5]">
+          <div className="rounded-card border border-signal/30 bg-signal/10 px-4 py-3 text-sm text-signal">
             {submitError}
           </div>
         )}
@@ -394,7 +395,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full sm:w-auto px-6 py-3 rounded-md bg-[#00D4FF] text-[#0A0F1E] text-sm font-semibold transition hover:bg-[#67E5FF] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? t.sending : t.submit}
         </button>

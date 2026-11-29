@@ -12,8 +12,8 @@ export default async function UnsubscribePage({
   return (
     <>
       <Navigation />
-      <main id="main-content" className="min-h-screen bg-[#0A0F1E]">
-        <Suspense fallback={<p className="text-[#9CA3AF] text-center pt-28">…</p>}>
+      <main id="main-content" className="min-h-screen bg-navy">
+        <Suspense fallback={<p className="text-muted text-center pt-28">…</p>}>
           <UnsubscribeClient locale={locale === "tr" ? "tr" : "en"} />
         </Suspense>
       </main>

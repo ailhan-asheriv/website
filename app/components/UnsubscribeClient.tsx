@@ -67,8 +67,12 @@ export default function UnsubscribeClient({ locale }: { locale: string }) {
 
   return (
     <div className="max-w-lg mx-auto text-center space-y-4 pt-28 pb-20 px-6">
-      <h1 className="font-sans text-3xl font-bold text-white">{copy.title}</h1>
-      <p className="text-[#CBD5E1] text-sm leading-relaxed">
+      <h1 className="font-sans text-3xl font-bold text-offwhite">{copy.title}</h1>
+      <p
+        className={`text-sm leading-relaxed ${
+          status === "error" ? "text-signal" : "text-muted-light"
+        }`}
+      >
         {status === "working" ? copy.working : detail}
       </p>
     </div>
