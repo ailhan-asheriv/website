@@ -7,6 +7,8 @@ const API_BASE =
   process.env.NEXT_PUBLIC_ASHFI_API_URL?.replace(/\/$/, "") ||
   "https://www.asheriv.com/fleetintelligence/api";
 
+const MESSAGE_MAX = 500;
+
 const content = {
   en: {
     headlinePrefix: "The analysis we prepared for",
@@ -18,7 +20,7 @@ const content = {
     company: "Company / fleet operator",
     companyPlaceholder: "Company name",
     phone: "Phone (optional)",
-    phonePlaceholder: "+1 …",
+    phonePlaceholder: "+90 …",
     fleetSize: "Fleet size (optional)",
     fleetSizePlaceholder: "Select fleet size",
     fleetOptions: [
@@ -28,6 +30,8 @@ const content = {
       { value: "21-50 vessels", label: "21-50 vessels" },
       { value: "50+ vessels", label: "50+ vessels" },
     ],
+    message: "Anything you'd like to add (optional)",
+    messagePlaceholder: "Optional notes",
     consent:
       "I agree that ASHERIV may store these details and contact me about this analysis.",
     consentRequired: "Please confirm you agree before submitting.",
@@ -60,6 +64,8 @@ const content = {
       { value: "21-50 vessels", label: "21-50 gemi" },
       { value: "50+ vessels", label: "50+ gemi" },
     ],
+    message: "Eklemek istediğiniz bir şey (opsiyonel)",
+    messagePlaceholder: "İsteğe bağlı not",
     consent:
       "ASHERIV'in bu bilgileri saklamasına ve bu analiz hakkında benimle iletişime geçmesine izin veriyorum.",
     consentRequired: "Göndermeden önce onay kutusunu işaretleyin.",
@@ -90,6 +96,7 @@ type Resolved = {
   company?: string | null;
   imo?: string | null;
   company_code?: string | null;
+  email?: string | null;
 };
 
 export default function AshfiDemoForm({ locale }: { locale: string }) {
@@ -106,6 +113,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
     company: "",
     phone: "",
     fleet_size: "",
+    message: "",
   });
   const [consent, setConsent] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -129,14 +137,13 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
         company: partial.company || prev.company || null,
         imo: partial.imo || prev.imo || null,
         company_code: partial.company_code || prev.company_code || null,
+        email: partial.email || prev.email || null,
       }));
-      const company = partial.company;
-      if (company) {
-        setFormData((prev) => ({
-          ...prev,
-          company: prev.company || String(company),
-        }));
-      }
+      setFormData((prev) => ({
+        ...prev,
+        company: prev.company || (partial.company ? String(partial.company) : "") || prev.company,
+        email: prev.email || (partial.email ? String(partial.email) : "") || prev.email,
+      }));
     };
 
     // Same token → same headline/company on EN and TR: decode payload first,
@@ -154,6 +161,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
             company: json.co || null,
             imo: json.v || v || null,
             company_code: json.c || c || null,
+            email: json.e || null,
           });
         }
       }
@@ -193,7 +201,9 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const nextValue =
+      name === "message" ? value.slice(0, MESSAGE_MAX) : value;
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
     setFieldErrors((prev) => {
       const next = { ...prev };
       delete next[name];
@@ -228,6 +238,7 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
           company: formData.company.trim(),
           phone: formData.phone.trim() || null,
           fleet_size: formData.fleet_size || null,
+          message: formData.message.trim().slice(0, MESSAGE_MAX) || null,
           imo: v || resolved.imo || null,
           locale: locale === "tr" ? "tr" : "en",
           consent: true,
@@ -356,6 +367,25 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
               </option>
             ))}
           </select>
+        </div>
+
+        <div>
+          <label htmlFor="ashfi-message" className={labelClass}>
+            {t.message}
+          </label>
+          <textarea
+            id="ashfi-message"
+            name="message"
+            rows={4}
+            maxLength={MESSAGE_MAX}
+            value={formData.message}
+            onChange={handleChange}
+            className={`${inputClass} resize-none`}
+            placeholder={t.messagePlaceholder}
+          />
+          <p className="mt-1 text-xs text-muted text-right">
+            {formData.message.length}/{MESSAGE_MAX}
+          </p>
         </div>
 
         <label className="flex items-start gap-3 text-sm text-muted-light cursor-pointer">
