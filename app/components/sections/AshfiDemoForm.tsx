@@ -120,6 +120,28 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
   useEffect(() => {
     if (!k) return;
     let cancelled = false;
+    // Optimistic decode of signed payload body (before API) so the headline
+    // shows vessel name even if resolve is slow or fails.
+    try {
+      const bodyB64 = k.split(".")[0];
+      if (bodyB64) {
+        const pad = "=".repeat((4 - (bodyB64.length % 4)) % 4);
+        const json = JSON.parse(atob(bodyB64.replace(/-/g, "+").replace(/_/g, "/") + pad));
+        if (!cancelled && json && typeof json === "object") {
+          setResolved({
+            vessel_name: json.n || null,
+            company: json.co || null,
+            imo: json.v || v || null,
+            company_code: json.c || c || null,
+          });
+          if (json.co) {
+            setFormData((prev) => ({ ...prev, company: prev.company || String(json.co) }));
+          }
+        }
+      }
+    } catch {
+      /* ignore local decode errors */
+    }
     async function boot() {
       try {
         const resolveRes = await fetch(
