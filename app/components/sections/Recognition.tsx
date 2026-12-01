@@ -67,8 +67,8 @@ const badges: BadgeDef[] = [
   {
     id: "women-techeu",
     src: "/images/badges/wteu-winner-horizontal-blue.png",
-    width: 1024,
-    height: 480,
+    width: 3000,
+    height: 1408,
     frameClass: "w-[160px] sm:w-[220px]",
     alt: {
       en: "Women TechEU Cohort 5 winner, funded by the European Union",
