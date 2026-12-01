@@ -2,16 +2,20 @@
 
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { colors, fontStacks } from "../../../lib/design-tokens";
 
 type BadgeDef = {
   id: string;
   src: string;
   width: number;
   height: number;
+  /** CSS width classes — desktop ~220px, mobile ~160px for EU badge */
+  frameClass: string;
   alt: { en: string; tr: string };
   tip: { en: string; tr: string };
+  href?: string;
 };
 
 const badges: BadgeDef[] = [
@@ -20,6 +24,7 @@ const badges: BadgeDef[] = [
     src: "/images/badges/itu-cekirdek-2026.png",
     width: 426,
     height: 313,
+    frameClass: "w-[160px] sm:w-[220px]",
     alt: {
       en: "İTÜ Çekirdek Acceleration Startup 2026",
       tr: "İTÜ Çekirdek Acceleration Startup 2026",
@@ -34,6 +39,7 @@ const badges: BadgeDef[] = [
     src: "/images/badges/teknogirisim-rozet.png",
     width: 447,
     height: 184,
+    frameClass: "w-[160px] sm:w-[220px]",
     alt: {
       en: "TeknoGirişim Badge — Presidency of Defence Industries (SSB)",
       tr: "TeknoGirişim Rozeti — Savunma Sanayii Başkanlığı (SSB)",
@@ -48,6 +54,7 @@ const badges: BadgeDef[] = [
     src: "/images/badges/nvidia-inception-program-badge.png",
     width: 501,
     height: 216,
+    frameClass: "w-[160px] sm:w-[220px]",
     alt: {
       en: "NVIDIA Inception Program badge",
       tr: "NVIDIA Inception Program rozeti",
@@ -56,6 +63,22 @@ const badges: BadgeDef[] = [
       en: "A'SHERIV is a member of NVIDIA Inception Program.",
       tr: "A'SHERIV, NVIDIA Inception Program üyesidir.",
     },
+  },
+  {
+    id: "women-techeu",
+    src: "/images/badges/wteu-winner-horizontal-blue.png",
+    width: 1024,
+    height: 480,
+    frameClass: "w-[160px] sm:w-[220px]",
+    alt: {
+      en: "Women TechEU Cohort 5 winner, funded by the European Union",
+      tr: "Women TechEU Cohort 5 winner, funded by the European Union",
+    },
+    tip: {
+      en: "ASHERIV was selected for Women TechEU Cohort 5, the European Innovation Council programme for women-led deep tech companies. 3.6% of applicants were selected. The programme runs from December 2026 to June 2027.",
+      tr: "ASHERIV, kadın liderliğindeki deep tech şirketleri için European Innovation Council programı Women TechEU Cohort 5’e seçildi. Başvuranların %3,6’sı seçildi. Program Aralık 2026 – Haziran 2027 arasında yürütülüyor.",
+    },
+    href: "https://womentecheurope.eu/",
   },
 ];
 
@@ -76,15 +99,48 @@ export default function Recognition() {
     y: number;
     visible: boolean;
     text: string;
-  }>({ x: 0, y: 0, visible: false, text: "" });
+    anchorId: string | null;
+  }>({ x: 0, y: 0, visible: false, text: "", anchorId: null });
 
-  const onMove = useCallback((e: React.MouseEvent<HTMLDivElement>, text: string) => {
-    setTip({ x: e.clientX + 14, y: e.clientY + 14, visible: true, text });
+  const showTip = useCallback((x: number, y: number, text: string, anchorId: string) => {
+    setTip({ x, y, visible: true, text, anchorId });
   }, []);
 
-  const onLeave = useCallback(() => {
-    setTip((prev) => ({ ...prev, visible: false }));
+  const hideTip = useCallback(() => {
+    setTip((prev) => ({ ...prev, visible: false, anchorId: null }));
   }, []);
+
+  const onMove = useCallback(
+    (e: React.MouseEvent<HTMLElement>, text: string, anchorId: string) => {
+      showTip(e.clientX + 14, e.clientY + 14, text, anchorId);
+    },
+    [showTip],
+  );
+
+  /** Mobile / touch: tap opens the existing tooltip (no hover). */
+  const onTouchOpen = useCallback(
+    (e: React.TouchEvent<HTMLElement>, text: string, anchorId: string) => {
+      const t = e.touches[0];
+      if (!t) return;
+      showTip(t.clientX + 14, t.clientY + 14, text, anchorId);
+    },
+    [showTip],
+  );
+
+  useEffect(() => {
+    if (!tip.visible) return;
+    const onDoc = (ev: Event) => {
+      const target = ev.target as HTMLElement | null;
+      if (target?.closest?.(`[data-badge-id="${tip.anchorId}"]`)) return;
+      hideTip();
+    };
+    document.addEventListener("touchstart", onDoc, { passive: true });
+    document.addEventListener("click", onDoc);
+    return () => {
+      document.removeEventListener("touchstart", onDoc);
+      document.removeEventListener("click", onDoc);
+    };
+  }, [tip.visible, tip.anchorId, hideTip]);
 
   return (
     <section
@@ -111,22 +167,41 @@ export default function Recognition() {
             {badges.map((badge) => {
               const tipText = badge.tip[lang] ?? badge.tip.en;
               const altText = badge.alt[lang] ?? badge.alt.en;
+              const image = (
+                <Image
+                  src={badge.src}
+                  alt={altText}
+                  width={badge.width}
+                  height={badge.height}
+                  className="h-auto w-full object-contain"
+                  sizes="(max-width: 640px) 160px, 220px"
+                  priority={false}
+                />
+              );
+
               return (
                 <div
                   key={badge.id}
-                  className="relative inline-block max-w-[14rem] cursor-default sm:max-w-[16rem]"
-                  onMouseMove={(e) => onMove(e, tipText)}
-                  onMouseEnter={(e) => onMove(e, tipText)}
-                  onMouseLeave={onLeave}
+                  data-badge-id={badge.id}
+                  className={`relative inline-block ${badge.frameClass}`}
+                  onMouseMove={(e) => onMove(e, tipText, badge.id)}
+                  onMouseEnter={(e) => onMove(e, tipText, badge.id)}
+                  onMouseLeave={hideTip}
+                  onTouchStart={(e) => onTouchOpen(e, tipText, badge.id)}
                 >
-                  <Image
-                    src={badge.src}
-                    alt={altText}
-                    width={badge.width}
-                    height={badge.height}
-                    className="h-auto w-full object-contain"
-                    priority={false}
-                  />
+                  {badge.href ? (
+                    <a
+                      href={badge.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                      aria-label={altText}
+                    >
+                      {image}
+                    </a>
+                  ) : (
+                    image
+                  )}
                 </div>
               );
             })}
@@ -137,8 +212,14 @@ export default function Recognition() {
       {tip.visible ? (
         <div
           role="tooltip"
-          className="pointer-events-none fixed z-[80] max-w-[16rem] rounded-md bg-[#0A0F1E] px-2.5 py-1.5 text-[11px] leading-snug text-[#E2E8F0] shadow-lg"
-          style={{ left: tip.x, top: tip.y }}
+          className="pointer-events-none fixed z-[80] max-w-[16rem] rounded-md px-2.5 py-1.5 text-[11px] leading-snug shadow-lg"
+          style={{
+            left: tip.x,
+            top: tip.y,
+            backgroundColor: colors.navyDeep,
+            color: colors.offWhite,
+            fontFamily: fontStacks.body,
+          }}
         >
           {tip.text}
         </div>
