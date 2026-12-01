@@ -99,18 +99,38 @@ type Resolved = {
   email?: string | null;
 };
 
-export default function AshfiDemoForm({ locale }: { locale: string }) {
+type Prefill = {
+  imo?: string | null;
+  company?: string | null;
+  vessel_name?: string | null;
+};
+
+export default function AshfiDemoForm({
+  locale,
+  prefill,
+  compactHeadline,
+}: {
+  locale: string;
+  /** Optional vessel context from MRV check (no outreach token required). */
+  prefill?: Prefill;
+  /** When true, use a shorter result-page headline. */
+  compactHeadline?: boolean;
+}) {
   const t = content[locale as keyof typeof content] ?? content.en;
   const search = useSearchParams();
   const c = search.get("c") || "";
-  const v = search.get("v") || "";
+  const v = search.get("v") || prefill?.imo || "";
   const k = search.get("k") || "";
 
-  const [resolved, setResolved] = useState<Resolved>({});
+  const [resolved, setResolved] = useState<Resolved>({
+    imo: prefill?.imo || null,
+    company: prefill?.company || null,
+    vessel_name: prefill?.vessel_name || null,
+  });
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    company: "",
+    company: prefill?.company || "",
     phone: "",
     fleet_size: "",
     message: "",
@@ -122,9 +142,27 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const headlineVessel = useMemo(
-    () => resolved.vessel_name || (resolved.imo || v ? `IMO ${resolved.imo || v}` : ""),
-    [resolved.vessel_name, resolved.imo, v]
+    () =>
+      resolved.vessel_name ||
+      prefill?.vessel_name ||
+      (resolved.imo || v || prefill?.imo ? `IMO ${resolved.imo || v || prefill?.imo}` : ""),
+    [resolved.vessel_name, resolved.imo, v, prefill?.vessel_name, prefill?.imo]
   );
+
+  useEffect(() => {
+    if (!prefill) return;
+    setResolved((prev) => ({
+      vessel_name: prefill.vessel_name || prev.vessel_name || null,
+      company: prefill.company || prev.company || null,
+      imo: prefill.imo || prev.imo || null,
+      company_code: prev.company_code || null,
+      email: prev.email || null,
+    }));
+    setFormData((prev) => ({
+      ...prev,
+      company: prev.company || prefill.company || "",
+    }));
+  }, [prefill?.imo, prefill?.company, prefill?.vessel_name]);
 
   useEffect(() => {
     if (!k) return;
@@ -239,11 +277,11 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
           phone: formData.phone.trim() || null,
           fleet_size: formData.fleet_size || null,
           message: formData.message.trim().slice(0, MESSAGE_MAX) || null,
-          imo: v || resolved.imo || null,
+          imo: v || resolved.imo || prefill?.imo || null,
           locale: locale === "tr" ? "tr" : "en",
           consent: true,
           c: c || resolved.company_code || null,
-          v: v || resolved.imo || null,
+          v: v || resolved.imo || prefill?.imo || null,
           k: k || null,
         }),
       });
@@ -270,7 +308,11 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
   return (
     <div className="space-y-8 max-w-xl mx-auto">
       <div>
-        <h1 className="font-sans text-3xl sm:text-4xl font-bold text-offwhite leading-tight">
+        <h1
+          className={`font-sans font-bold text-offwhite leading-tight ${
+            compactHeadline ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
+          }`}
+        >
           {headlineVessel ? (
             <>
               {t.headlinePrefix} <span className="text-cyan">{headlineVessel}</span>
@@ -279,8 +321,8 @@ export default function AshfiDemoForm({ locale }: { locale: string }) {
             t.headlineFallback
           )}
         </h1>
-        {resolved.company ? (
-          <p className="mt-3 text-sm text-muted">{resolved.company}</p>
+        {(resolved.company || prefill?.company) ? (
+          <p className="mt-3 text-sm text-muted">{resolved.company || prefill?.company}</p>
         ) : null}
       </div>
 

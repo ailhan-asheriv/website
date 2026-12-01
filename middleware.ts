@@ -88,6 +88,11 @@ export default function middleware(req: NextRequest) {
     url.pathname = "/en/unsubscribe";
     return NextResponse.redirect(url);
   }
+  if (pathname === "/mrv-check") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/en/mrv-check";
+    return NextResponse.redirect(url);
+  }
 
   return intlMiddleware(req);
 }
@@ -104,5 +109,6 @@ export const config = {
     "/demo-talebi",
     "/privacy",
     "/unsubscribe",
+    "/mrv-check",
   ],
 };
