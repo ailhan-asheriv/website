@@ -150,17 +150,17 @@ export default function AshfiDemoForm({
   );
 
   useEffect(() => {
-    if (!prefill) return;
+    if (!prefill?.imo && !prefill?.vessel_name && !prefill?.company) return;
     setResolved((prev) => ({
-      vessel_name: prefill.vessel_name || prev.vessel_name || null,
-      company: prefill.company || prev.company || null,
-      imo: prefill.imo || prev.imo || null,
-      company_code: prev.company_code || null,
-      email: prev.email || null,
+      ...prev,
+      vessel_name: prefill.vessel_name ?? prev.vessel_name ?? null,
+      company: prefill.company ?? prev.company ?? null,
+      imo: prefill.imo ?? prev.imo ?? null,
     }));
     setFormData((prev) => ({
       ...prev,
-      company: prev.company || prefill.company || "",
+      // Replace company when MRV selection changes (do not keep prior vessel's company).
+      company: prefill.company ?? prev.company,
     }));
   }, [prefill?.imo, prefill?.company, prefill?.vessel_name]);
 

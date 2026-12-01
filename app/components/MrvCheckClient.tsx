@@ -356,8 +356,8 @@ export default function MrvCheckClient({ locale }: { locale: string }) {
               ) : null}
             </p>
             <p className="text-xs text-muted">
-              Compared with {selected.peer_n} {selected.segment.toLowerCase()}s in the same balanced panel.
-              2025 distance used: {fmtNum(selected.distance_2025_nm, 0)} nm.
+              Compared with {selected.peer_n} peer vessels ({selected.segment}) in the same balanced
+              panel. 2025 distance used: {fmtNum(selected.distance_2025_nm, 0)} nm.
             </p>
           </div>
 
@@ -442,6 +442,7 @@ export default function MrvCheckClient({ locale }: { locale: string }) {
               operating pattern for this vessel.
             </p>
             <AshfiDemoForm
+              key={selected.imo}
               locale={locale === "tr" ? "tr" : "en"}
               compactHeadline
               prefill={{
