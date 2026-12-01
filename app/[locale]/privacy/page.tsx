@@ -6,7 +6,7 @@ const content = {
   en: {
     title: "Privacy Policy",
     subtitle: "Website privacy policy",
-    lastUpdated: "Last updated: November 2026",
+    lastUpdated: "Last updated: December 2026",
     servicesCoveredTitle: "Services Covered",
     servicesCoveredBody:
       "This Privacy Policy covers the asheriv.com marketing website, contact forms, cold B2B outreach related to EU MRV vessel analysis, site analytics, and high-level processing principles for Asheriv platform services (AshMOP, AshFI, AshSIM).",
@@ -35,7 +35,7 @@ const content = {
       },
       {
         heading: "6. Retention",
-        body: "Contact and outreach records are typically retained for up to three years from last contact, or until you request deletion or unsubscribe, unless a longer period is required by law.",
+        body: "If no business relationship follows, we delete contact data 24 months after the last interaction. Where a person or company objects to further contact, we keep a record of that objection indefinitely, because honouring it requires remembering it. That record contains only the email address and the date of the objection.",
       },
       {
         heading: "7. Your rights",
@@ -62,7 +62,7 @@ const content = {
   tr: {
     title: "Gizlilik Politikası",
     subtitle: "Web sitesi gizlilik politikası",
-    lastUpdated: "Son güncelleme: Kasım 2026",
+    lastUpdated: "Son güncelleme: Aralık 2026",
     servicesCoveredTitle: "Kapsanan Hizmetler",
     servicesCoveredBody:
       "Bu Gizlilik Politikası asheriv.com pazarlama web sitesini, iletişim formlarını, AB MRV gemi analizine ilişkin B2B soğuk çıkış iletişimini, site analitiğini ve Asheriv platform hizmetlerine (AshMOP, AshFI, AshSIM) ilişkin yüksek seviyeli veri işleme ilkelerini kapsar.",
@@ -91,7 +91,7 @@ const content = {
       },
       {
         heading: "6. Saklama süresi",
-        body: "İletişim ve çıkış kayıtları, yasalar daha uzun süre gerektirmedikçe, son iletişimden itibaren tipik olarak üç yıl veya silme/liste dışı kalma talebine kadar saklanır.",
+        body: "İş ilişkisi oluşmazsa, iletişim verilerini son etkileşimden 24 ay sonra sileriz. Bir kişi veya şirket daha fazla iletişime itiraz ederse, itirazı yerine getirmek onu hatırlamayı gerektirdiği için bu itiraz kaydını süresiz tutarız. Bu kayıt yalnızca e-posta adresini ve itiraz tarihini içerir.",
       },
       {
         heading: "7. Haklarınız",
