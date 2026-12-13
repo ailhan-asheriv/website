@@ -360,7 +360,7 @@
       "eyebrow": "AshSIM",
       "heading": "AI-augmented shipbuilding, without leaving your CAD workflow.",
       "highlight": "AI-augmented",
-      "deck": "AshSIM connects to AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC or STEP export and get instant AI analysis: clash detection, IACS rule compliance, and a structured digital build record.",
+      "deck": "AshSIM connects to AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC export and get instant AI analysis: clash detection, IACS rule compliance, and a structured digital build record.",
       "cta": "Request early access",
       "secondaryCta": "Learn more"
     },
@@ -369,7 +369,7 @@
       "deck": "AshSIM sits on top of your existing CAD system. No workflow disruption.",
       "pillar1": {
         "title": "Export from your CAD",
-        "body": "AshSIM works with AVEVA Marine, ShipConstructor and CADMATIC. One-click IFC or STEP export from your existing design system."
+        "body": "AshSIM works with AVEVA Marine, ShipConstructor and CADMATIC. One-click IFC export from your existing design system."
       },
       "pillar2": {
         "title": "AI analysis in minutes",

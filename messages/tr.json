@@ -360,7 +360,7 @@
       "eyebrow": "AshSIM",
       "heading": "AI destekli gemi insaati, CAD is akisinizdan ayrilmadan.",
       "highlight": "AI destekli",
-      "deck": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile baglanir. IFC veya STEP dosyanizi yukleyin ve aninda AI analizi alin: cakisma tespiti, IACS kural uyumlulugu ve yapilandirilmis dijital insaat kaydi.",
+      "deck": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile baglanir. IFC dosyanizi yukleyin ve aninda AI analizi alin: cakisma tespiti, IACS kural uyumlulugu ve yapilandirilmis dijital insaat kaydi.",
       "cta": "Erken erisim talep et",
       "secondaryCta": "Daha fazla bilgi"
     },
@@ -369,7 +369,7 @@
       "deck": "AshSIM mevcut CAD sisteminizin uzerinde calisir. Is akisi bozulmaz.",
       "pillar1": {
         "title": "CAD yaziliminizdan disa aktarin",
-        "body": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile calisir. Mevcut tasarim sisteminizden tek tikla IFC veya STEP disa aktarimi."
+        "body": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile calisir. Mevcut tasarim sisteminizden tek tikla IFC disa aktarimi."
       },
       "pillar2": {
         "title": "Dakikalar icinde AI analizi",

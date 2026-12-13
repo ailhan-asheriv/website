@@ -8,7 +8,7 @@ const content = {
     title: "AshSIM",
     tagline: "AI-augmented shipbuilding, without leaving your CAD workflow.",
     intro:
-      "AshSIM connects to AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC or STEP export and get instant AI analysis: clash detection, IACS rule compliance, and a structured digital build record.",
+      "AshSIM connects to AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC export and get instant AI analysis: clash detection, IACS rule compliance, and a structured digital build record.",
     heroCtaPrimary: "Request early access",
     whyTitle: "Why AshSIM",
     whyBody:
@@ -18,7 +18,7 @@ const content = {
     pillars: [
       {
         title: "Export from your CAD",
-        body: "AshSIM works with AVEVA Marine, ShipConstructor and CADMATIC. One-click IFC or STEP export from your existing design system.",
+        body: "AshSIM works with AVEVA Marine, ShipConstructor and CADMATIC. One-click IFC export from your existing design system.",
       },
       {
         title: "AI analysis in minutes",
@@ -64,7 +64,7 @@ const content = {
     title: "AshSIM",
     tagline: "AI destekli gemi insaati, CAD is akisinizdan ayrilmadan.",
     intro:
-      "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile baglanir. IFC veya STEP dosyanizi yukleyin ve aninda AI analizi alin: cakisma tespiti, IACS kural uyumlulugu ve yapilandirilmis dijital insaat kaydi.",
+      "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile baglanir. IFC dosyanizi yukleyin ve aninda AI analizi alin: cakisma tespiti, IACS kural uyumlulugu ve yapilandirilmis dijital insaat kaydi.",
     heroCtaPrimary: "Erken erisim talep et",
     whyTitle: "Neden AshSIM",
     whyBody:
@@ -74,7 +74,7 @@ const content = {
     pillars: [
       {
         title: "CAD yaziliminizdan disa aktarin",
-        body: "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile calisir. Mevcut tasarim sisteminizden tek tikla IFC veya STEP disa aktarimi.",
+        body: "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile calisir. Mevcut tasarim sisteminizden tek tikla IFC disa aktarimi.",
       },
       {
         title: "Dakikalar icinde AI analizi",
