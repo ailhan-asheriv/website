@@ -12,7 +12,7 @@ const content = {
     bodyCards: [
       {
         title: "Health Scoring",
-        desc: "Component-to-vessel health scoring derived from real-time sensor data, alarm history, and maintenance records. Updated continuously as new data arrives.",
+        desc: "Component-to-vessel health scoring derived from sensor data, alarm history, and maintenance records. Updated as new data arrives. Live onboard sensor connections are set up per pilot.",
       },
       {
         title: "Anomaly Detection",
@@ -23,8 +23,8 @@ const content = {
         desc: "Opens with last major engine overhaul date and annual operating hours, not from AIS or build year alone. Public data gives peer position and fleet priority; with your own operating data the window becomes specific to that ship.",
       },
       {
-        title: "Sensor Integration",
-        desc: "Supports Modbus, OPC-UA, NMEA, and MQTT protocols. Compatible with existing onboard monitoring systems - no hardware replacement required.",
+        title: "Sensor Integration (planned)",
+        desc: "Planned connectors for Modbus, OPC-UA, NMEA, and MQTT, built per pilot. Intended to read from existing onboard monitoring systems, with no hardware replacement.",
       },
     ],
     useCasesTitle: "Typical Applications",
@@ -46,7 +46,7 @@ const content = {
     bodyCards: [
       {
         title: "Sağlık Skorlaması",
-        desc: "Gerçek zamanlı sensör verilerinden, alarm geçmişinden ve bakım kayıtlarından türetilen komponentten gemiye sağlık skorlaması. Yeni veriler geldikçe sürekli güncellenir.",
+        desc: "Sensör verilerinden, alarm geçmişinden ve bakım kayıtlarından türetilen komponentten gemiye sağlık skorlaması. Yeni veriler geldikçe güncellenir. Canlı gemi içi sensör bağlantıları pilot bazında kurulur.",
       },
       {
         title: "Anomali Tespiti",
@@ -57,8 +57,8 @@ const content = {
         desc: "Son büyük makine overhaul tarihi ve yıllık çalışma saatiyle açılır, yalnız AIS veya inşa yılından üretilmez. Kamuya açık veri akran konumu ve filo önceliği verir; kendi işletme verinizle pencere o gemiye özgü hale gelir.",
       },
       {
-        title: "Sensör Entegrasyonu",
-        desc: "Modbus, OPC-UA, NMEA ve MQTT protokollerini destekler. Mevcut bordaki izleme sistemleriyle uyumlu - donanım değişikliği gerekmez.",
+        title: "Sensör Entegrasyonu (planlanan)",
+        desc: "Modbus, OPC-UA, NMEA ve MQTT için planlanan bağlayıcılar, pilot bazında kurulur. Mevcut bordaki izleme sistemlerinden veri okumak üzere tasarlanıyor, donanım değişikliği olmadan.",
       },
     ],
     useCasesTitle: "Tipik Uygulamalar",

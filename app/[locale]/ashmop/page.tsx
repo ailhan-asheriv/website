@@ -14,7 +14,7 @@ const content = {
     cards1: [
       {
         title: "Data Ingestion Layer",
-        desc: "Real-time sensor telemetry, alarm events, maintenance logs, and operational records ingested from onboard systems, noon reports, and third-party data sources.",
+        desc: "Sensor telemetry, alarm events, maintenance logs, and operational records ingested from onboard systems, noon reports, and third-party data sources. Live onboard connections are set up per pilot.",
       },
       {
         title: "Asset Intelligence Engine",
@@ -67,7 +67,7 @@ const content = {
     cards1: [
       {
         title: "Veri Alim Katmani",
-        desc: "Bordaki sistemlerden, noon raporlarindan ve ucuncu taraf veri kaynaklarindan alinan gercek zamanli sensor telemetrisi, alarm olaylari, bakim kayitlari ve operasyonel veriler.",
+        desc: "Bordaki sistemlerden, noon raporlarindan ve ucuncu taraf veri kaynaklarindan alinan sensor telemetrisi, alarm olaylari, bakim kayitlari ve operasyonel veriler. Canli gemi ici baglantilar pilot bazinda kurulur.",
       },
       {
         title: "Varlik Zeka Motoru",

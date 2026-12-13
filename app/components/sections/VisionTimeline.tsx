@@ -13,7 +13,7 @@ const strings = {
       {
         phase: "Phase 1 - Current",
         title: "Vessel Operational Record",
-        body: "Real-time sensor monitoring, AI-driven anomaly detection, predictive maintenance scheduling, and shipyard build data integration.",
+        body: "Sensor monitoring (live onboard connections per pilot), AI-driven anomaly detection, predictive maintenance scheduling, and shipyard build data integration.",
       },
       {
         phase: "Phase 2 - Near Term",
@@ -36,7 +36,7 @@ const strings = {
       {
         phase: "Asama 1 - Mevcut",
         title: "Gemi Operasyonel Kaydi",
-        body: "Gercek zamanli sensor izleme, AI destekli anomali tespiti, kestirimci bakim planlamasi ve tersane insa verisi entegrasyonu.",
+        body: "Sensor izleme (canli gemi ici baglantilar pilot bazinda), AI destekli anomali tespiti, kestirimci bakim planlamasi ve tersane insa verisi entegrasyonu.",
       },
       {
         phase: "Asama 2 - Yakin Vadeli",
