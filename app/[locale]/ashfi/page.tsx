@@ -9,15 +9,15 @@ const content = {
     tagline:
       "Main engine maintenance windows. No sensors, no hardware, no integration.",
     intro:
-      "AshFI tells you how far ahead a vessel's main engine is likely to need its next major overhaul. It runs on the IMO number alone: nothing to install on board, nothing to integrate, no waiting for a retrofit. Connect the operating data you already collect and the window gets about 38% tighter.",
+      "AshFI tells you how far ahead a vessel's main engine is likely to need its next major overhaul. It starts from the IMO number and public data: nothing to install on board, nothing to integrate, no waiting for a retrofit. The maintenance window opens once you add the date of the last major engine overhaul and the yearly running hours. Connect the operating data you already collect and the window gets about 38% tighter.",
     whyTitle: "Why AshFI",
     whyBody:
-      "Condition monitoring has always meant hardware: sensors, cabling, commissioning, and months before the first useful answer. AshFI starts the other way round. You get a maintenance window for every vessel in the fleet on day one, from the IMO number. From there it sharpens as you connect data, on your schedule, with no capital outlay at any step.",
+      "Condition monitoring has always meant hardware: sensors, cabling, commissioning, and months before the first useful answer. AshFI starts the other way round. You can start on day one from the IMO number and public data, and each vessel gets a maintenance window as soon as you add its last major engine overhaul date and yearly running hours. From there it sharpens as you connect data, on your schedule, with no capital outlay at any step.",
     featuresTitle: "What AshFI does",
     features: [
       {
-        title: "A maintenance window for every vessel",
-        desc: "When the main engine is likely to need attention, as a range rather than a single number, so it can go straight into a planning conversation. Every estimate carries its own confidence interval.",
+        title: "A maintenance window per vessel",
+        desc: "When the main engine is likely to need attention, as a range rather than a single number, so it can go straight into a planning conversation. It opens with the last major engine overhaul date and yearly running hours. When the range would be too uncertain for planning, AshFI asks for your data instead of showing it.",
       },
       {
         title: "Fleet ranking against real peers",
@@ -34,7 +34,7 @@ const content = {
     ],
     howTitle: "How it works",
     steps: [
-      "Enter an IMO number and see the vessel's maintenance window today",
+      "Enter an IMO number, then add the last major engine overhaul date and yearly running hours to see the maintenance window",
       "Connect your operating data to narrow it",
       "Scale across the fleet, at your own pace",
     ],
@@ -52,15 +52,15 @@ const content = {
     tagline:
       "Ana makine bakım penceresi. Sensör yok, donanım yok, entegrasyon yok.",
     intro:
-      "AshFI, bir geminin ana makinesinin bir sonraki büyük overhaul'a ne kadar süre kaldığını söyler. Yalnızca IMO numarasıyla çalışır: gemiye kurulacak bir şey yok, entegre edilecek bir sistem yok, tadilat beklemek yok. Zaten topladığınız işletme verisini bağladığınızda pencere yaklaşık %38 daralır.",
+      "AshFI, bir geminin ana makinesinin bir sonraki büyük overhaul'a ne kadar süre kaldığını söyler. IMO numarası ve kamuya açık veriyle başlar: gemiye kurulacak bir şey yok, entegre edilecek bir sistem yok, tadilat beklemek yok. Bakım penceresi, son büyük makine overhaul tarihini ve yıllık çalışma saatini eklediğinizde açılır. Zaten topladığınız işletme verisini bağladığınızda pencere yaklaşık %38 daralır.",
     whyTitle: "Neden AshFI",
     whyBody:
-      "Durum takibi bugüne kadar hep donanım demekti: sensör, kablolama, devreye alma, ve ilk işe yarar cevaba kadar geçen aylar. AshFI tersinden başlıyor. Filodaki her gemi için bakım penceresini ilk gün alıyorsunuz, sadece IMO numarasından. Sonrasında veri bağladıkça keskinleşiyor, kendi takviminizle ve hiçbir adımda yatırım gerektirmeden.",
+      "Durum takibi bugüne kadar hep donanım demekti: sensör, kablolama, devreye alma, ve ilk işe yarar cevaba kadar geçen aylar. AshFI tersinden başlıyor. İlk gün IMO numarası ve kamuya açık veriyle başlayabilirsiniz; bir geminin son büyük makine overhaul tarihini ve yıllık çalışma saatini eklediğiniz anda o geminin bakım penceresi açılır. Sonrasında veri bağladıkça keskinleşiyor, kendi takviminizle ve hiçbir adımda yatırım gerektirmeden.",
     featuresTitle: "AshFI ne yapar",
     features: [
       {
-        title: "Her gemi için bakım penceresi",
-        desc: "Ana makinenin ne zaman bakım gerektireceğini tek bir sayı olarak değil aralık olarak verir, böylece doğrudan planlama masasına girer. Her tahmin kendi güven aralığıyla gelir.",
+        title: "Gemi başına bakım penceresi",
+        desc: "Ana makinenin ne zaman bakım gerektireceğini tek bir sayı olarak değil aralık olarak verir, böylece doğrudan planlama masasına girer. Son büyük makine overhaul tarihi ve yıllık çalışma saatiyle açılır. Aralık planlama için fazla belirsiz olacaksa AshFI onu göstermek yerine verinizi ister.",
       },
       {
         title: "Gerçek akranlara göre filo sıralaması",
@@ -77,7 +77,7 @@ const content = {
     ],
     howTitle: "Nasıl çalışır",
     steps: [
-      "IMO numarasını girin, geminin bakım penceresini bugün görün",
+      "IMO numarasını girin, ardından son büyük makine overhaul tarihini ve yıllık çalışma saatini ekleyerek bakım penceresini görün",
       "Daraltmak için işletme verinizi bağlayın",
       "Kendi hızınızda filoya yayın",
     ],

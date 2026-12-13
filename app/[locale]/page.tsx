@@ -69,8 +69,8 @@ export default async function HomePage({
                 <h3 className="text-xl font-semibold text-white mb-3">AshFI</h3>
                 <p className="text-sm leading-relaxed text-[#CBD5E1] mb-5">
                   {isTr
-                    ? "IMO numarasından ana makine bakım penceresi. Sensör yok, entegrasyon yok."
-                    : "Main engine maintenance windows from the IMO number. No sensors, no integration."}
+                    ? "Son büyük overhaul tarihi ve yıllık çalışma saatinden ana makine bakım penceresi. Sensör yok, entegrasyon yok."
+                    : "Main engine maintenance windows from the last overhaul date and yearly running hours. No sensors, no integration."}
                 </p>
                 <a href={isTr ? "/tr/ashfi" : "/en/ashfi"} className="text-sm font-semibold text-[#00D4FF] hover:text-[#67E5FF] transition-colors">
                   AshFI →
