@@ -141,7 +141,7 @@ export default async function AboutPage({
                 { href: "/ashmop", title: "AshMOP", desc: "Operational digital twin platform." },
                 { href: "/ashfi", title: "AshFI", desc: "Main engine maintenance windows from the last overhaul date and yearly running hours. No sensors, no integration." },
                 { href: "/ashsim", title: "AshSIM", desc: "Shipyard-to-operations data continuity." },
-                { href: "/evidence-pack", title: "Evidence Pack", desc: "Structured compliance exports." },
+                { href: "/evidence-pack", title: "Evidence Pack", desc: "In development: structured compliance exports." },
               ].map((product) => (
                 <Link key={product.href} href={product.href} className="rounded-xl border border-[#E3E8EB] bg-white p-5 transition hover:border-[#00D4FF]">
                   <p className="font-semibold text-[#0A0F1E]">{product.title}</p>

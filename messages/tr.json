@@ -223,7 +223,7 @@
       "shipyard": { "title": "Tersane İstihbaratı", "description": "Gemi inşası üretim verilerini operasyonel kullanım ve yaşam döngüsü analizi için hazır izlenebilir dijital varlık modellerine dönüştürün." },
       "operationalDigitalTwin": { "title": "Operasyonel Dijital İkiz", "description": "Gemi telemetrisini, alarmları ve günlükleri görünürlük ve kanıt için canlı bir operasyonel istihbarat katmanına dönüştürün." },
       "maintenance": { "title": "Bakım İstihbaratı", "description": "Kanıta dayalı bakım planlamasını desteklemek için denetimleri, bakım kayıtlarını ve risk sinyallerini bağlayın." },
-      "compliance": { "title": "Uyumluluk ve Kanıt", "description": "İnceleme, talepler, denetimler ve teknik karar alma için yapılandırılmış kanıt zincirleri oluşturun." }
+      "compliance": { "title": "Uyumluluk ve Kanıt", "description": "Geliştirme aşamasında: inceleme, talepler, denetimler ve teknik karar alma için yapılandırılmış kanıt zincirleri." }
     },
     "platform": {
       "title": "Platform",

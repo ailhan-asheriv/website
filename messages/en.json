@@ -223,7 +223,7 @@
       "shipyard": { "title": "Shipyard Intelligence", "description": "Structure shipbuilding production data into traceable digital asset models ready for operational use and lifecycle analysis." },
       "operationalDigitalTwin": { "title": "Operational Digital Twin", "description": "Transform vessel telemetry, alarms, and logs into a live operational intelligence layer for visibility and evidence." },
       "maintenance": { "title": "Maintenance Intelligence", "description": "Connect inspections, maintenance records, and risk signals to support evidence-based maintenance planning." },
-      "compliance": { "title": "Compliance & Evidence", "description": "Generate structured evidence chains for review, claims, audits, and technical decision-making." }
+      "compliance": { "title": "Compliance & Evidence", "description": "In development: structured evidence chains for review, claims, audits, and technical decision-making." }
     },
     "platform": {
       "title": "Platform",

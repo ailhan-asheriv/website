@@ -23,7 +23,7 @@ const content = {
       },
       {
         phase: "Refit & Survey Planning",
-        desc: "Historical performance data used to prioritise refit scope. Survey evidence packages prepared from operational records. Post-refit baseline re-establishment.",
+        desc: "Historical performance data used to prioritise refit scope. Survey evidence packages prepared from operational records (in development). Post-refit baseline re-establishment.",
       },
       {
         phase: "End-of-Life Assessment",
@@ -63,7 +63,7 @@ const content = {
       },
       {
         phase: "Onarim ve Sorvey Planlamasi",
-        desc: "Onarim kapsamini onceliklendirmek icin gecmis performans verileri kullanilir. Operasyonel kayitlardan sorvey kanit paketleri hazirlanir. Onarim sonrasi referans yeniden olusturma.",
+        desc: "Onarim kapsamini onceliklendirmek icin gecmis performans verileri kullanilir. Operasyonel kayitlardan sorvey kanit paketleri hazirlanir (gelistirme asamasinda). Onarim sonrasi referans yeniden olusturma.",
       },
       {
         phase: "Omur Sonu Degerlendirmesi",

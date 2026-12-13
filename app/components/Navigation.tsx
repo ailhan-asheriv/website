@@ -11,7 +11,7 @@ const platformLinks = [
   { href: "/ashmop", label: "AshMOP", desc: "Maritime Operations Platform" },
   { href: "/ashfi", label: "AshFI", desc: "Main engine maintenance windows from the last overhaul date and yearly running hours. No sensors, no integration." },
   { href: "/ashsim", label: "AshSIM", desc: "Ship Information Modelling" },
-  { href: "/evidence-pack", label: "Evidence Pack", desc: "Audit-ready documentation" },
+  { href: "/evidence-pack", label: "Evidence Pack", desc: "In development: audit-ready documentation" },
 ];
 
 const intelligenceLinks = [

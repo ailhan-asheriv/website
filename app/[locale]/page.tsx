@@ -91,8 +91,8 @@ export default async function HomePage({
                 <h3 className="text-xl font-semibold text-white mb-3">Evidence Pack</h3>
                 <p className="text-sm leading-relaxed text-[#CBD5E1] mb-5">
                   {isTr
-                    ? "Uyumluluk ve Dokumantasyon. Sinif denetimleri ve sigorta talepleri icin yapilandirilmis disa aktarimlar."
-                    : "Compliance & Documentation. Structured exports for class surveys, insurance claims, and charter disputes - without requiring full platform adoption."}
+                    ? "Gelistirme asamasinda. Uyumluluk ve Dokumantasyon. Sinif denetimleri ve sigorta talepleri icin yapilandirilmis disa aktarimlar planlaniyor."
+                    : "In development. Compliance & Documentation. Planned structured exports for class surveys, insurance claims, and charter disputes, without requiring full platform adoption."}
                 </p>
                 <a href={isTr ? "/tr/evidence-pack" : "/en/evidence-pack"} className="text-sm font-semibold text-[#00D4FF] hover:text-[#67E5FF] transition-colors">
                   Evidence Pack →

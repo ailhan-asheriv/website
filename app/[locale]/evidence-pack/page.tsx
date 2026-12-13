@@ -6,10 +6,10 @@ import { PRODUCT_HERO_IMAGES } from "../../../lib/imagery";
 const content = {
   en: {
     title: "Evidence Pack",
-    tagline: "Structured compliance evidence for class, insurance, and charter.",
-    intro: "Structured, time-windowed documentation exports for class surveys, insurance, and compliance review.",
-    body: "An Evidence Pack is a structured export of operational data - sensor readings, alarm events, maintenance actions, and decisions - for a defined time window. Formatted for the specific requirements of class surveyors, flag state inspectors, P&I clubs, charterers, and internal audit teams.",
-    introStat: "Time-window exports reduce evidence prep cycles from days to hours.",
+    tagline: "In development. Structured compliance evidence for class, insurance, and charter.",
+    intro: "Evidence Pack is in development. It is planned as structured, time-windowed documentation exports for class surveys, insurance, and compliance review.",
+    body: "An Evidence Pack is planned as a structured export of operational data - sensor readings, alarm events, maintenance actions, and decisions - for a defined time window. Formatted for the specific requirements of class surveyors, flag state inspectors, P&I clubs, charterers, and internal audit teams.",
+    introStat: "In development. Evidence Pack is not available to order yet.",
     features: [
       {
         title: "Class Survey Ready",
@@ -28,14 +28,14 @@ const content = {
         desc: "Management-level summaries with drill-down access to underlying data. Customisable reporting periods and asset scope.",
       },
     ],
-    capabilitiesTitle: "Core capabilities",
-    howTitle: "How it works",
+    capabilitiesTitle: "Planned capabilities",
+    howTitle: "How it is planned to work",
     steps: [
       "Select the vessel and time window for the event under review.",
       "Compile alarms, maintenance actions, and supporting records into a structured package.",
       "Export a review-ready dossier for survey, claims, or dispute workflows.",
     ],
-    useCasesTitle: "Use cases",
+    useCasesTitle: "Intended use cases",
     useCases: [
       {
         title: "Insurance Claims",
@@ -50,20 +50,20 @@ const content = {
         desc: "Timestamped operational records for laytime and off-hire disputes.",
       },
     ],
-    heroCtaPrimary: "Request Demo",
+    statusLabel: "In development",
     suiteTitle: "Part of the Asheriv suite",
     suiteBody:
-      "Evidence Pack completes the operational stack by turning AshMOP and AshFI data into structured external proof.",
+      "Evidence Pack is planned to complete the operational stack by turning AshMOP and AshFI data into structured external proof.",
     linkAshmop: "AshMOP",
     linkAshfi: "AshFI",
     linkSim: "AshSIM",
   },
   tr: {
     title: "Kanit Paketi",
-    tagline: "Sinif, sigorta ve charter icin yapilandirilmis uyumluluk kaniti.",
-    intro: "Sinif sorveyleri, sigorta ve uyumluluk incelemesi icin yapilandirilmis, zaman pencereli belge disa aktarmalari.",
-    body: "Kanit Paketi, tanimlanmis bir zaman penceresi icin operasyonel verilerin - sensor okumalari, alarm olaylari, bakim aksiyonlari ve kararlar - yapilandirilmis bir disa aktarimidir. Klaslama sorveyorleri, bayrak devleti mufettisleri, P&I kulupleri, chartererlar ve ic denetim ekiplerinin ozel gereksinimleri icin bicimlendirilmistir.",
-    introStat: "Zaman pencereli disa aktarimlar kanit hazirlama suresini gunlerden saatlere indirir.",
+    tagline: "Gelistirme asamasinda. Sinif, sigorta ve charter icin yapilandirilmis uyumluluk kaniti.",
+    intro: "Kanit Paketi gelistirme asamasindadir. Sinif sorveyleri, sigorta ve uyumluluk incelemesi icin yapilandirilmis, zaman pencereli belge disa aktarmalari olarak planlanmaktadir.",
+    body: "Kanit Paketi, tanimlanmis bir zaman penceresi icin operasyonel verilerin - sensor okumalari, alarm olaylari, bakim aksiyonlari ve kararlar - yapilandirilmis bir disa aktarimi olarak planlanmaktadir. Klaslama sorveyorleri, bayrak devleti mufettisleri, P&I kulupleri, chartererlar ve ic denetim ekiplerinin ozel gereksinimleri icin bicimlendirilmistir.",
+    introStat: "Gelistirme asamasinda. Kanit Paketi henuz siparis edilemez.",
     features: [
       {
         title: "Sinif Sorvey Hazir",
@@ -82,14 +82,14 @@ const content = {
         desc: "Temel verilere detay gorunumu erisimiyle yonetim duzeyinde ozetler. Ozellestirilebilir raporlama donemleri ve varlik kapsami.",
       },
     ],
-    capabilitiesTitle: "Temel ozellikler",
-    howTitle: "Nasil calisir",
+    capabilitiesTitle: "Planlanan ozellikler",
+    howTitle: "Nasil calismasi planlaniyor",
     steps: [
       "Incelenecek olay icin gemi ve zaman penceresi secilir.",
       "Alarm, bakim aksiyonlari ve destekleyici kayitlar yapilandirilmis pakete toplanir.",
       "Sorvey, hasar veya anlasmazlik surecine hazir dosya disa aktarilir.",
     ],
-    useCasesTitle: "Kullanim senaryolari",
+    useCasesTitle: "Hedeflenen kullanim senaryolari",
     useCases: [
       {
         title: "Sigorta Talepleri",
@@ -104,10 +104,10 @@ const content = {
         desc: "Laytime ve off-hire anlasmazliklari icin zaman damgali operasyon kayitlari.",
       },
     ],
-    heroCtaPrimary: "Demo Talep Et",
+    statusLabel: "Gelistirme asamasinda",
     suiteTitle: "Asheriv paketinin bir parcasi",
     suiteBody:
-      "Kanit Paketi, AshMOP ve AshFI verilerini dis paydaslara yonelik yapilandirilmis kanita donusturur.",
+      "Kanit Paketi'nin AshMOP ve AshFI verilerini dis paydaslara yonelik yapilandirilmis kanita donusturmesi planlanmaktadir.",
     linkAshmop: "AshMOP",
     linkAshfi: "AshFI",
     linkSim: "AshSIM",
@@ -138,9 +138,9 @@ export default async function ComplianceEvidencePage({
             <h1 className="font-heading text-4xl font-bold sm:text-5xl lg:text-6xl">{c.title}</h1>
             <p className="mt-4 max-w-3xl text-lg text-[#CBD5E1]">{c.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#contact" className="rounded-full bg-[#0A0F1E] px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-[#1C3D5A]">
-                {c.heroCtaPrimary}
-              </Link>
+              <span className="rounded-full bg-[#0A0F1E] px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/25">
+                {c.statusLabel}
+              </span>
             </div>
           </div>
         </section>

@@ -13,8 +13,8 @@ const content = {
         desc: "Every alarm event, maintenance action, inspection finding, and operational decision logged, timestamped, and linked to the relevant asset. A complete audit trail from any point in the vessel's operational life.",
       },
       {
-        title: "Evidence Pack Builder",
-        desc: "Export structured evidence packages for specific time windows - formatted for class surveys, insurance claims, charter party disputes, and internal management review.",
+        title: "Evidence Pack Builder (in development)",
+        desc: "Planned: export structured evidence packages for specific time windows - formatted for class surveys, insurance claims, charter party disputes, and internal management review.",
       },
       {
         title: "Maintenance Records",
@@ -38,8 +38,8 @@ const content = {
         desc: "Her alarm olayi, bakim aksiyonu, muayene bulgusu ve operasyonel karar kaydedilir, zaman damgalanir ve ilgili varliga baglanir. Geminin operasyonel yasamindaki herhangi bir noktadan tam denetim izi.",
       },
       {
-        title: "Kanit Paketi Olusturucu",
-        desc: "Belirli zaman pencereleri icin yapilandirilmis kanit paketleri disa aktarilir - sinif sorveyleri, sigorta talepleri, charter anlasmazliklari ve ic yonetim incelemesi icin bicimlendirilmis.",
+        title: "Kanit Paketi Olusturucu (gelistirme asamasinda)",
+        desc: "Planlanan: belirli zaman pencereleri icin yapilandirilmis kanit paketleri disa aktarilir - sinif sorveyleri, sigorta talepleri, charter anlasmazliklari ve ic yonetim incelemesi icin bicimlendirilmis.",
       },
       {
         title: "Bakim Kayitlari",

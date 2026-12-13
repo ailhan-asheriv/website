@@ -22,7 +22,7 @@ const content = {
       },
       {
         title: "Evidence & Decision Layer",
-        desc: "Structured outputs - maintenance work orders, class-ready evidence packages, audit trails - delivered through role-based dashboards to engineers, managers, surveyors, and insurers.",
+        desc: "Structured outputs - maintenance work orders, class-ready evidence packages (in development), audit trails - delivered through role-based dashboards to engineers, managers, surveyors, and insurers.",
       },
     ],
     section2Title: "Key Capabilities",
@@ -36,8 +36,8 @@ const content = {
         desc: "Each stakeholder sees what they need. Engineers: alarm context and maintenance queues. Technical managers: fleet health and risk priorities. Surveyors: evidence timelines and compliance records.",
       },
       {
-        title: "Evidence Pack Builder",
-        desc: "Time-window exports of sensor data, alarm events, decisions, and documentation - formatted for insurance claims, class surveys, charter disputes, and internal audit.",
+        title: "Evidence Pack Builder (in development)",
+        desc: "Planned: time-window exports of sensor data, alarm events, decisions, and documentation - formatted for insurance claims, class surveys, charter disputes, and internal audit.",
       },
       {
         title: "Shipyard Integration",
@@ -52,7 +52,7 @@ const content = {
     demoButton: "Request Demo",
     suiteTitle: "Part of the Asheriv suite",
     suiteBody:
-      "AshMOP works alongside AshFI, AshSIM, and Evidence Pack to deliver one connected vessel intelligence stack.",
+      "AshMOP works alongside AshFI, AshSIM, and Evidence Pack (in development) to deliver one connected vessel intelligence stack.",
     linkAshfi: "AshFI",
     linkSim: "AshSIM",
     linkEvidence: "Evidence Pack",
@@ -75,7 +75,7 @@ const content = {
       },
       {
         title: "Kanit ve Karar Katmani",
-        desc: "Yapilandirilmis ciktilar - bakim is emirleri, sinif hazir kanit paketleri, denetim izleri - muhendislere, yoneticilere, sorveyor ve sigorta ekiplerine rol tabanli paneller araciligiyla iletilir.",
+        desc: "Yapilandirilmis ciktilar - bakim is emirleri, sinif hazir kanit paketleri (gelistirme asamasinda), denetim izleri - muhendislere, yoneticilere, sorveyor ve sigorta ekiplerine rol tabanli paneller araciligiyla iletilir.",
       },
     ],
     section2Title: "Temel Ozellikler",
@@ -89,8 +89,8 @@ const content = {
         desc: "Her paydas ihtiyacini gorur. Muhendisler: alarm baglami ve bakim siralari. Teknik yoneticiler: filo sagligi ve risk oncelikleri. Sorveyorler: kanit zaman cizelgeleri ve uyumluluk kayitlari.",
       },
       {
-        title: "Kanit Paketi Olusturucu",
-        desc: "Sensor verilerinin, alarm olaylarinin, kararlarin ve belgelerin zaman penceresi disa aktarmalari - sigorta talepleri, sinif sorveyleri, charter anlasmazliklari ve ic denetim icin bicimlendirilmis.",
+        title: "Kanit Paketi Olusturucu (gelistirme asamasinda)",
+        desc: "Planlanan: sensor verilerinin, alarm olaylarinin, kararlarin ve belgelerin zaman penceresi disa aktarmalari - sigorta talepleri, sinif sorveyleri, charter anlasmazliklari ve ic denetim icin bicimlendirilmis.",
       },
       {
         title: "Tersane Entegrasyonu",
@@ -105,7 +105,7 @@ const content = {
     demoButton: "Demo Talep Et",
     suiteTitle: "Asheriv paketinin bir parcasi",
     suiteBody:
-      "AshMOP, AshFI, AshSIM ve Kanit Paketi ile birlikte tek bir bagli gemi zekasi yiginini tamamlar.",
+      "AshMOP, AshFI, AshSIM ve Kanit Paketi (gelistirme asamasinda) ile birlikte tek bir bagli gemi zekasi yiginini tamamlar.",
     linkAshfi: "AshFI",
     linkSim: "AshSIM",
     linkEvidence: "Evidence Pack",
