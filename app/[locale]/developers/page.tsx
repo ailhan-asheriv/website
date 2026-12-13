@@ -8,21 +8,21 @@ const content = {
     tagline: "Integrate A'SHERIV data into your maritime applications.",
     apiOverviewTitle: "API Overview",
     apiOverviewBody:
-      "A'SHERIV provides REST API access to fleet health data, vessel analysis results, and evidence package exports. Authentication uses JWT bearer tokens. API access is currently available to integration partners.",
+      "A'SHERIV provides REST API access to AshFI vessel analysis results. Authentication uses an API key sent in the X-API-Key header. API access is currently available to integration partners.",
     apiCta: "Request API access",
     ashfiTitle: "AshFI API",
     ashfiBody:
-      "The AshFI API provides programmatic access to AIS-derived vessel health analysis, risk scoring, CII estimation, and fleet benchmarking.",
+      "The AshFI API returns a summary per vessel: risk score and level, maintenance window status, and the data source used.",
     illustrativeNote:
       "Illustrative - request access for full documentation",
     webhookTitle: "Webhooks and Events",
     webhookBody:
-      "Subscribe to vessel health alerts, threshold triggers, and report generation events via webhook. Configure per-vessel or per-fleet alert rules.",
-    webhookStatus: "Coming Q3 2026",
+      "Planned: vessel health alerts, threshold triggers, and report generation events via webhook, with per-vessel or per-fleet alert rules.",
+    webhookStatus: "Planned",
     sdkTitle: "SDKs and Integrations",
     sdkBody:
       "Python and JavaScript SDKs are in development. REST API access is available now for early integration partners.",
-    sdkStatus: "Python SDK - Coming Q3 2026",
+    sdkStatus: "Python SDK - Planned",
     contact:
       "Building something with A'SHERIV data? Reach out at info@asheriv.com for early API access.",
   },
@@ -31,20 +31,20 @@ const content = {
     tagline: "A'SHERIV verisini denizcilik uygulamalariniza entegre edin.",
     apiOverviewTitle: "API Genel Bakis",
     apiOverviewBody:
-      "A'SHERIV, filo saglik verisi, gemi analiz sonuclari ve kanit paketi disa aktarimlari icin REST API erisimi sunar. Kimlik dogrulama JWT bearer token ile yapilir. API erisimi su anda entegrasyon partnerleri icin aciktir.",
+      "A'SHERIV, AshFI gemi analiz sonuclari icin REST API erisimi sunar. Kimlik dogrulama X-API-Key basligiyla gonderilen API anahtari ile yapilir. API erisimi su anda entegrasyon partnerleri icin aciktir.",
     apiCta: "API erisimi talep et",
     ashfiTitle: "AshFI API",
     ashfiBody:
-      "AshFI API, AIS tabanli gemi saglik analizi, risk skorlamasi, CII tahmini ve filo benchmark verilerine programatik erisim saglar.",
+      "AshFI API, her gemi icin bir ozet dondurur: risk skoru ve seviyesi, bakim penceresi durumu ve kullanilan veri kaynagi.",
     illustrativeNote: "Ornektir - tam dokuman icin erisim talep edin",
     webhookTitle: "Webhooks ve Eventler",
     webhookBody:
-      "Gemi saglik alarmlari, esik tetiklemeleri ve rapor olusturma eventlerine webhook ile abone olun. Kural setleri gemi veya filo bazinda ayarlanabilir.",
-    webhookStatus: "Q3 2026",
+      "Planlanan: gemi saglik alarmlari, esik tetiklemeleri ve rapor olusturma eventleri icin webhook, gemi veya filo bazinda kural setleriyle.",
+    webhookStatus: "Planlaniyor",
     sdkTitle: "SDK'lar ve Entegrasyonlar",
     sdkBody:
       "Python ve JavaScript SDK'lari gelistirme asamasindadir. Erken entegrasyon partnerleri icin REST API erisimi simdiden mevcuttur.",
-    sdkStatus: "Python SDK - Q3 2026",
+    sdkStatus: "Python SDK - Planlaniyor",
     contact:
       "A'SHERIV verisiyle bir sey mi gelistiriyorsunuz? Erken API erisimi icin info@asheriv.com ile iletisime gecin.",
   },
@@ -86,9 +86,8 @@ export default async function DevelopersPage({
               <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">{c.ashfiBody}</p>
               <p className="mt-4 text-xs font-semibold text-[#00D4FF]">{c.illustrativeNote}</p>
               <pre className="mt-4 overflow-x-auto rounded-lg border border-white/10 bg-[#0A0F1E] p-4 text-xs text-[#DCE3EC]">
-{`GET /v1/vessel/{imo}/health
-GET /v1/fleet/benchmark
-POST /v1/alerts/rules`}
+{`GET /v1/vessel/{imo}/summary
+X-API-Key: <your key>`}
               </pre>
             </article>
 

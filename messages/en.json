@@ -354,13 +354,13 @@
   "sim": {
     "meta": {
       "title": "AshSIM - Ship Information Modelling Intelligence",
-      "description": "AI analysis and structured build records for shipyards. Connect your CAD workflow to AshSIM for clash detection, IACS rule compliance, and digital handover."
+      "description": "Automated model checks and structured build records for shipyards. Use your CAD exports in AshSIM for clash detection, IACS steel grade checks, and digital handover."
     },
     "hero": {
       "eyebrow": "AshSIM",
-      "heading": "AI-augmented shipbuilding, without leaving your CAD workflow.",
-      "highlight": "AI-augmented",
-      "deck": "AshSIM connects to AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC export and get instant AI analysis: clash detection, IACS rule compliance, and a structured digital build record.",
+      "heading": "Automated model checks for shipbuilding, without leaving your CAD workflow.",
+      "highlight": "Automated model checks",
+      "deck": "AshSIM works from files exported by AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC export and get automated checks: clash detection, IACS steel grade checks, and a structured digital build record.",
       "cta": "Request early access",
       "secondaryCta": "Learn more"
     },
@@ -369,11 +369,11 @@
       "deck": "AshSIM sits on top of your existing CAD system. No workflow disruption.",
       "pillar1": {
         "title": "Export from your CAD",
-        "body": "AshSIM works with AVEVA Marine, ShipConstructor and CADMATIC. One-click IFC export from your existing design system."
+        "body": "AshSIM works from files exported by AVEVA Marine, ShipConstructor and CADMATIC. Export IFC from your existing design system."
       },
       "pillar2": {
-        "title": "AI analysis in minutes",
-        "body": "Upload to AshSIM. Get an instant report: geometric clash detection, IACS steel grade verification, element completeness, and prioritised recommendations."
+        "title": "Automated model checks",
+        "body": "Upload to AshSIM. Get a report: geometric clash detection, IACS steel grade verification, and element completeness."
       },
       "pillar3": {
         "title": "Structured build record",
@@ -388,7 +388,7 @@
       },
       "card2": {
         "title": "Technical drawings",
-        "body": "Upload PDFs and drawing exports. AI extracts dimensions, revision history, and compliance notes. Class approval status tracked per drawing."
+        "body": "Optional module, enabled per yard. Upload PDFs and drawing exports; where AI analysis is enabled for your yard, it extracts dimensions, revision history, and compliance notes. Class approval status tracked per drawing."
       },
       "card3": {
         "title": "Construction workflow",
@@ -397,24 +397,24 @@
     },
     "compliance": {
       "heading": "Built for classification",
-      "body": "AshSIM outputs align with IACS structural rules and support survey witness records for DNV, BV, LR, ABS, and Turk Loydu handover packages.",
+      "body": "AshSIM checks hull steel grades against IACS material grade designations (not a full class ruleset) and keeps class society survey and approval records for the handover package, whichever class society the vessel is with.",
       "items": {
         "grades": "IACS material grades",
         "ifc": "IFC 2x3 and IFC 4",
-        "class": "DNV, BV, LR, ABS, Turk Loydu",
-        "handover": "SOLAS-aligned handover"
+        "class": "Class society records",
+        "handover": "Owner handover"
       }
     },
     "cta": {
       "heading": "Currently in early access",
-      "body": "AshSIM is available to a limited number of shipyards for early access testing. If you are building vessels and want AI-powered model analysis in your workflow, we would like to work with you.",
+      "body": "AshSIM is available to a limited number of shipyards for early access testing. If you are building vessels and want automated model checks in your workflow, we would like to work with you.",
       "cta": "Request early access"
     }
   },
   "ashsim": {
     "title": "AshSIM",
     "subheading": "Ship Information Modelling Intelligence",
-    "tagline": "Connect your existing 3D design software to an AI analysis layer. Get clash detection, rule compliance checks, and structured build records without changing your workflow.",
+    "tagline": "Use the exports from your existing 3D design software. Get clash detection, IACS steel grade checks, and structured build records without changing your workflow.",
     "heroCtaPrimary": "Request early access",
     "heroCtaSecondary": "See how it works",
     "howTitle": "How it works",
@@ -422,7 +422,7 @@
     "pricingTitle": "Simple, project-based pricing",
     "pricingNote": "Enterprise pricing available for shipyard groups and class societies. Contact info@asheriv.com",
     "earlyTitle": "Currently in early access",
-    "earlyBody": "AshSIM is available to a limited number of shipyards for early access testing. If you are building vessels and want to pilot AI-powered model analysis, we would like to work with you.",
+    "earlyBody": "AshSIM is available to a limited number of shipyards for early access testing. If you are building vessels and want to pilot automated model checks, we would like to work with you.",
     "earlyCta": "Apply for early access"
   }
 }

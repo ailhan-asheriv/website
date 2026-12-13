@@ -6,23 +6,23 @@ import { PRODUCT_HERO_IMAGES } from "../../../lib/imagery";
 const content = {
   en: {
     title: "AshSIM",
-    tagline: "AI-augmented shipbuilding, without leaving your CAD workflow.",
+    tagline: "Automated model checks for shipbuilding, without leaving your CAD workflow.",
     intro:
-      "AshSIM connects to AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC export and get instant AI analysis: clash detection, IACS rule compliance, and a structured digital build record.",
+      "AshSIM works from files exported by AVEVA Marine, ShipConstructor and CADMATIC. Upload an IFC export and get automated checks: clash detection, IACS steel grade checks, and a structured digital build record.",
     heroCtaPrimary: "Request early access",
     whyTitle: "Why AshSIM",
     whyBody:
-      "Most shipyards still rely on manual clash reviews and spreadsheet tracking across drawings, welds, and NCRs. AshSIM adds an AI analysis layer on top of your existing exports, checks IACS material grades and element completeness, and keeps every finding in one structured build record from first steel to handover.",
+      "Most shipyards still rely on manual clash reviews and spreadsheet tracking across drawings, welds, and NCRs. AshSIM adds automated checks on top of your existing exports, checks IACS material grades and element completeness, and keeps every finding in one structured build record from first steel to handover.",
     howTitle: "How it works",
     howDeck: "AshSIM sits on top of your existing CAD system. No workflow disruption.",
     pillars: [
       {
         title: "Export from your CAD",
-        body: "AshSIM works with AVEVA Marine, ShipConstructor and CADMATIC. One-click IFC export from your existing design system.",
+        body: "AshSIM works from files exported by AVEVA Marine, ShipConstructor and CADMATIC. Export IFC from your existing design system.",
       },
       {
-        title: "AI analysis in minutes",
-        body: "Upload to AshSIM. Get an instant report: geometric clash detection, IACS steel grade verification, element completeness, and prioritised recommendations.",
+        title: "Automated model checks",
+        body: "Upload to AshSIM. Get a report: geometric clash detection, IACS steel grade verification, and element completeness.",
       },
       {
         title: "Structured build record",
@@ -37,7 +37,7 @@ const content = {
       },
       {
         title: "Technical drawings",
-        desc: "Upload PDFs and drawing exports. AI extracts dimensions, revision history, and compliance notes. Class approval status tracked per drawing.",
+        desc: "Optional module, enabled per yard. Upload PDFs and drawing exports; where AI analysis is enabled for your yard, it extracts dimensions, revision history, and compliance notes. Class approval status tracked per drawing.",
       },
       {
         title: "Construction workflow",
@@ -46,39 +46,39 @@ const content = {
     ],
     complianceTitle: "Built for classification",
     complianceIntro:
-      "AshSIM outputs align with IACS structural rules and support survey witness records for DNV, BV, LR, ABS, and Turk Loydu handover packages.",
+      "AshSIM checks hull steel grades against IACS material grade designations (not a full class ruleset) and keeps class society survey and approval records for the handover package, whichever class society the vessel is with.",
     standards: [
       { code: "IACS material grades", desc: "AH32-AH40, DH, EH verification" },
       { code: "IFC 2x3 and IFC 4", desc: "Structural model exchange" },
-      { code: "DNV, BV, LR, ABS, Turk Loydu", desc: "Class society handover support" },
-      { code: "SOLAS-aligned handover", desc: "Structured owner delivery package" },
+      { code: "Class society records", desc: "Survey and approval records for any class society" },
+      { code: "Owner handover", desc: "Structured owner delivery package" },
     ],
     ctaTitle: "Currently in early access",
     ctaBody:
-      "AshSIM is available to a limited number of shipyards for early access testing. If you are building vessels and want AI-powered model analysis in your workflow, we would like to work with you.",
+      "AshSIM is available to a limited number of shipyards for early access testing. If you are building vessels and want automated model checks in your workflow, we would like to work with you.",
     ctaButton: "Request early access",
     linkAshfi: "AshFI",
     linkEvidence: "Evidence Pack",
   },
   tr: {
     title: "AshSIM",
-    tagline: "AI destekli gemi insaati, CAD is akisinizdan ayrilmadan.",
+    tagline: "Gemi insaati icin otomatik model kontrolleri, CAD is akisinizdan ayrilmadan.",
     intro:
-      "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile baglanir. IFC dosyanizi yukleyin ve aninda AI analizi alin: cakisma tespiti, IACS kural uyumlulugu ve yapilandirilmis dijital insaat kaydi.",
+      "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC'ten disa aktarilan dosyalarla calisir. IFC dosyanizi yukleyin ve otomatik kontroller alin: cakisma tespiti, IACS celik sinifi kontrolu ve yapilandirilmis dijital insaat kaydi.",
     heroCtaPrimary: "Erken erisim talep et",
     whyTitle: "Neden AshSIM",
     whyBody:
-      "Cogu tersane hala manuel cakisma incelemelerine ve cizimler, kaynaklar ve URT'ler arasinda elektronik tablo takibine guvenir. AshSIM mevcut ciktilarinizin uzerine bir AI analiz katmani ekler, IACS malzeme siniflarini ve eleman tamligini kontrol eder, her bulguyu ilk celikten teslimata kadar tek yapilandirilmis insaat kaydinda tutar.",
+      "Cogu tersane hala manuel cakisma incelemelerine ve cizimler, kaynaklar ve URT'ler arasinda elektronik tablo takibine guvenir. AshSIM mevcut ciktilarinizin uzerine otomatik kontroller ekler, IACS malzeme siniflarini ve eleman tamligini kontrol eder, her bulguyu ilk celikten teslimata kadar tek yapilandirilmis insaat kaydinda tutar.",
     howTitle: "Nasil calisir",
     howDeck: "AshSIM mevcut CAD sisteminizin uzerinde calisir. Is akisi bozulmaz.",
     pillars: [
       {
         title: "CAD yaziliminizdan disa aktarin",
-        body: "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile calisir. Mevcut tasarim sisteminizden tek tikla IFC disa aktarimi.",
+        body: "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC'ten disa aktarilan dosyalarla calisir. Mevcut tasarim sisteminizden IFC disa aktarin.",
       },
       {
-        title: "Dakikalar icinde AI analizi",
-        body: "AshSIM'e yukleyin. Aninda rapor alin: geometrik cakisma tespiti, IACS celik sinifi dogrulama, eleman tamligi ve onceliklendirilmis oneriler.",
+        title: "Otomatik model kontrolleri",
+        body: "AshSIM'e yukleyin. Rapor alin: geometrik cakisma tespiti, IACS celik sinifi dogrulama ve eleman tamligi.",
       },
       {
         title: "Yapilandirilmis insaat kaydi",
@@ -93,7 +93,7 @@ const content = {
       },
       {
         title: "Teknik resimler",
-        desc: "PDF ve cizim ciktilarini yukleyin. AI boyutlari, revizyon gecmisini ve uyumluluk notlarini cikarir. Sinif onay durumu resim bazinda izlenir.",
+        desc: "Istege bagli modul, tersane bazinda acilir. PDF ve cizim ciktilarini yukleyin; tersaneniz icin AI analizi acik ise boyutlari, revizyon gecmisini ve uyumluluk notlarini cikarir. Sinif onay durumu resim bazinda izlenir.",
       },
       {
         title: "Insaat is akisi",
@@ -102,16 +102,16 @@ const content = {
     ],
     complianceTitle: "Siniflandirma icin tasarlandi",
     complianceIntro:
-      "AshSIM ciktilari IACS yapisal kurallariyla uyumludur ve DNV, BV, LR, ABS ve Turk Loydu devir paketleri icin survey tanik kayitlarini destekler.",
+      "AshSIM gemi celik siniflarini IACS malzeme sinifi gosterimlerine gore kontrol eder (tam bir klas kural seti degildir) ve geminin klas kurulusu hangisi olursa olsun, devir paketi icin klas kurulusu sorvey ve onay kayitlarini tutar.",
     standards: [
       { code: "IACS malzeme siniflari", desc: "AH32-AH40, DH, EH dogrulama" },
       { code: "IFC 2x3 ve IFC 4", desc: "Yapisal model degisimi" },
-      { code: "DNV, BV, LR, ABS, Turk Loydu", desc: "Klas kurulusu devir destegi" },
-      { code: "SOLAS uyumlu devir", desc: "Yapilandirilmis armator teslim paketi" },
+      { code: "Klas kurulusu kayitlari", desc: "Her klas kurulusu icin sorvey ve onay kayitlari" },
+      { code: "Armator devri", desc: "Yapilandirilmis armator teslim paketi" },
     ],
     ctaTitle: "Simdilik erken erisimde",
     ctaBody:
-      "AshSIM, sinirli sayida tersane icin erken erisim testine aciktir. Gemi insa ediyorsaniz ve is akisinizda AI destekli model analizi istiyorsaniz, sizinle calismak isteriz.",
+      "AshSIM, sinirli sayida tersane icin erken erisim testine aciktir. Gemi insa ediyorsaniz ve is akisinizda otomatik model kontrolleri istiyorsaniz, sizinle calismak isteriz.",
     ctaButton: "Erken erisim talep et",
     linkAshfi: "AshFI",
     linkEvidence: "Evidence Pack",

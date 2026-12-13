@@ -354,13 +354,13 @@
   "sim": {
     "meta": {
       "title": "AshSIM - Gemi Bilgi Modelleme Zekasi",
-      "description": "Tersaneler icin AI analizi ve yapilandirilmis insaat kayitlari. CAD is akisinizi AshSIM'e baglayin: cakisma tespiti, IACS kural uyumlulugu ve dijital devir."
+      "description": "Tersaneler icin otomatik model kontrolleri ve yapilandirilmis insaat kayitlari. CAD ciktilarinizi AshSIM'de kullanin: cakisma tespiti, IACS celik sinifi kontrolu ve dijital devir."
     },
     "hero": {
       "eyebrow": "AshSIM",
-      "heading": "AI destekli gemi insaati, CAD is akisinizdan ayrilmadan.",
-      "highlight": "AI destekli",
-      "deck": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile baglanir. IFC dosyanizi yukleyin ve aninda AI analizi alin: cakisma tespiti, IACS kural uyumlulugu ve yapilandirilmis dijital insaat kaydi.",
+      "heading": "Gemi insaati icin otomatik model kontrolleri, CAD is akisinizdan ayrilmadan.",
+      "highlight": "otomatik model kontrolleri",
+      "deck": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC'ten disa aktarilan dosyalarla calisir. IFC dosyanizi yukleyin ve otomatik kontroller alin: cakisma tespiti, IACS celik sinifi kontrolu ve yapilandirilmis dijital insaat kaydi.",
       "cta": "Erken erisim talep et",
       "secondaryCta": "Daha fazla bilgi"
     },
@@ -369,11 +369,11 @@
       "deck": "AshSIM mevcut CAD sisteminizin uzerinde calisir. Is akisi bozulmaz.",
       "pillar1": {
         "title": "CAD yaziliminizdan disa aktarin",
-        "body": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC ile calisir. Mevcut tasarim sisteminizden tek tikla IFC disa aktarimi."
+        "body": "AshSIM, AVEVA Marine, ShipConstructor ve CADMATIC'ten disa aktarilan dosyalarla calisir. Mevcut tasarim sisteminizden IFC disa aktarin."
       },
       "pillar2": {
-        "title": "Dakikalar icinde AI analizi",
-        "body": "AshSIM'e yukleyin. Aninda rapor alin: geometrik cakisma tespiti, IACS celik sinifi dogrulama, eleman tamligi ve onceliklendirilmis oneriler."
+        "title": "Otomatik model kontrolleri",
+        "body": "AshSIM'e yukleyin. Rapor alin: geometrik cakisma tespiti, IACS celik sinifi dogrulama ve eleman tamligi."
       },
       "pillar3": {
         "title": "Yapilandirilmis insaat kaydi",
@@ -388,7 +388,7 @@
       },
       "card2": {
         "title": "Teknik resimler",
-        "body": "PDF ve cizim ciktilarini yukleyin. AI boyutlari, revizyon gecmisini ve uyumluluk notlarini cikarir. Sinif onay durumu resim bazinda izlenir."
+        "body": "Istege bagli modul, tersane bazinda acilir. PDF ve cizim ciktilarini yukleyin; tersaneniz icin AI analizi acik ise boyutlari, revizyon gecmisini ve uyumluluk notlarini cikarir. Sinif onay durumu resim bazinda izlenir."
       },
       "card3": {
         "title": "Insaat is akisi",
@@ -397,24 +397,24 @@
     },
     "compliance": {
       "heading": "Siniflandirma icin tasarlandi",
-      "body": "AshSIM ciktilari IACS yapisal kurallariyla uyumludur ve DNV, BV, LR, ABS ve Turk Loydu devir paketleri icin survey tanik kayitlarini destekler.",
+      "body": "AshSIM gemi celik siniflarini IACS malzeme sinifi gosterimlerine gore kontrol eder (tam bir klas kural seti degildir) ve geminin klas kurulusu hangisi olursa olsun, devir paketi icin klas kurulusu sorvey ve onay kayitlarini tutar.",
       "items": {
         "grades": "IACS malzeme siniflari",
         "ifc": "IFC 2x3 ve IFC 4",
-        "class": "DNV, BV, LR, ABS, Turk Loydu",
-        "handover": "SOLAS uyumlu devir"
+        "class": "Klas kurulusu kayitlari",
+        "handover": "Armator devri"
       }
     },
     "cta": {
       "heading": "Simdilik erken erisimde",
-      "body": "AshSIM, sinirli sayida tersane icin erken erisim testine aciktir. Gemi insa ediyorsaniz ve is akisinizda AI destekli model analizi istiyorsaniz, sizinle calismak isteriz.",
+      "body": "AshSIM, sinirli sayida tersane icin erken erisim testine aciktir. Gemi insa ediyorsaniz ve is akisinizda otomatik model kontrolleri istiyorsaniz, sizinle calismak isteriz.",
       "cta": "Erken erisim talep et"
     }
   },
   "ashsim": {
     "title": "AshSIM",
     "subheading": "Gemi Bilgi Modelleme Zekasi",
-    "tagline": "Mevcut 3B tasarim yaziliminizi bir AI analiz katmanina baglayin. Is akisinizi degistirmeden cakisma tespiti, kural uyumluluk kontrolleri ve yapilandirilmis insaat kayitlari alin.",
+    "tagline": "Mevcut 3B tasarim yaziliminizin ciktilarini kullanin. Is akisinizi degistirmeden cakisma tespiti, IACS celik sinifi kontrolleri ve yapilandirilmis insaat kayitlari alin.",
     "heroCtaPrimary": "Erken erisim talep et",
     "heroCtaSecondary": "Nasil calisir",
     "howTitle": "Nasil calisir",
@@ -422,7 +422,7 @@
     "pricingTitle": "Basit, proje bazli fiyatlandirma",
     "pricingNote": "Tersane gruplari ve klas kuruluslari icin kurumsal fiyatlandirma mevcuttur. info@asheriv.com adresinden iletisime gecin",
     "earlyTitle": "Su anda erken erisimde",
-    "earlyBody": "AshSIM, sinirli sayida tersane icin erken erisim testine aciktir. Gemi insa ediyorsaniz ve AI destekli model analizini pilot olarak denemek istiyorsaniz, sizinle calismak isteriz.",
+    "earlyBody": "AshSIM, sinirli sayida tersane icin erken erisim testine aciktir. Gemi insa ediyorsaniz ve otomatik model kontrollerini pilot olarak denemek istiyorsaniz, sizinle calismak isteriz.",
     "earlyCta": "Erken erisim basvurusu"
   }
 }
